@@ -1,0 +1,10 @@
+node_modules/
+output/
+sessions/
+.env
+
+# Stray local files and OS metadata
+/curle
+*.log
+.DS_Store
+Thumbs.db

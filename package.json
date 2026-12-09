@@ -1,0 +1,34 @@
+{
+  "name": "musbat-media-platform",
+  "version": "1.0.0",
+  "description": "News URL extractor + Urdu newspaper template image generator + WhatsChannel auto-poster",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "extract": "node scripts/extract-batch.js",
+    "digest": "node scripts/render-digest.js",
+    "bulletin": "node scripts/make-bulletin.js",
+    "lint": "npx eslint server.js public/script.js 2>/dev/null || echo 'eslint not configured'"
+  },
+  "keywords": [
+    "news",
+    "scraper",
+    "whatsapp",
+    "urdu",
+    "newspaper"
+  ],
+  "author": "Musbat Media",
+  "license": "MIT",
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.5.0",
+    "express": "^4.21.2",
+    "puppeteer": "^23.7.1",
+    "qrcode": "^1.5.4",
+    "qrcode-terminal": "^0.12.0",
+    "uuid": "^11.1.0",
+    "whatsapp-web.js": "^1.26.0"
+  }
+}

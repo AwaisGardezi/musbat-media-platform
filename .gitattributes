@@ -1,0 +1,9 @@
+# Keep Windows batch files CRLF even when cloned on other platforms.
+*.bat -text
+
+# Generated binary assets
+*.png binary
+*.jpg binary
+*.woff binary
+*.woff2 binary
+*.ttf binary

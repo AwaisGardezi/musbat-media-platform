@@ -1,0 +1,2382 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2306285c'/%3E%3Crect x='8' y='9' width='48' height='15' rx='4' fill='%23c8102e'/%3E%3Ccircle cx='32' cy='41' r='10' fill='none' stroke='%23efcb70' stroke-width='3'/%3E%3C/svg%3E">
+<title>مثبت میڈیا — بلیٹن اسٹوڈیو</title>
+<style>
+  @font-face{font-family:'NastaliqUI';src:url('/fonts/NotoNastaliqUrdu.ttf') format('truetype');font-weight:400 900;font-display:swap;}
+  @font-face{font-family:'NaskhUI';src:url('/fonts/NotoNaskhArabic.ttf') format('truetype');font-weight:400 900;font-display:swap;}
+
+  :root{
+    --navy:#06285c;
+    --navy-2:#031a3d;
+    --navy-3:#0a3b7d;
+    --red:#c8102e;
+    --red-2:#8f071b;
+    --gold:#efcb70;
+    --bg:#e8eef8;
+    --surface:#ffffff;
+    --line:#d7e1f0;
+    --ink:#12233d;
+    --muted:#5c6d88;
+    --ok:#0f7b48;
+    --warn:#b45309;
+    --shadow:0 14px 38px rgba(8,34,74,.10);
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'NaskhUI','Segoe UI',Tahoma,Arial,sans-serif;
+    background:
+      radial-gradient(1100px 520px at 90% -8%, #f6d7dc 0%, rgba(246,215,220,0) 58%),
+      radial-gradient(900px 480px at -10% 0%, #cfe0f8 0%, rgba(207,224,248,0) 55%),
+      var(--bg);
+    color:var(--ink);
+    min-height:100vh;
+    direction:rtl;
+    font-size:15px;
+  }
+  button,input,textarea,select{font:inherit;color:inherit;}
+  button{cursor:pointer;}
+  a{color:var(--navy-3);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .hidden{display:none !important;}
+  .muted{color:var(--muted);}
+  .spacer{flex:1;}
+
+  /* ================= TOP BAR ================= */
+  .topbar{
+    position:sticky;top:0;z-index:40;
+    display:flex;align-items:center;gap:18px;
+    padding:12px 26px;
+    background:linear-gradient(100deg,#041b3d 0%,#082f68 46%,#041b3d 100%);
+    box-shadow:0 8px 30px rgba(2,16,38,.28);
+    border-bottom:3px solid var(--red);
+  }
+  .brand-wrap{display:flex;align-items:center;gap:14px;min-width:0;}
+  .brand-mark{
+    background:linear-gradient(135deg,#ec2a42,#c8102e 58%,#8f071b);
+    color:#fff;font-family:'NastaliqUI',serif;font-weight:700;font-size:21px;
+    padding:5px 18px 12px;transform:skewX(-8deg);border:1.5px solid rgba(255,255,255,.5);
+    box-shadow:0 5px 14px rgba(0,0,0,.35);white-space:nowrap;
+  }
+  .brand-mark span{display:block;transform:skewX(8deg);line-height:1.2;}
+  .brand-text{display:flex;flex-direction:column;gap:2px;line-height:1.2;}
+  .brand-text strong{color:#fff;font-size:18px;font-weight:800;letter-spacing:.2px;}
+  .brand-text span{color:#9fc2ee;font-family:'Segoe UI',sans-serif;font-size:10.5px;letter-spacing:2.6px;font-weight:700;}
+  .top-tools{display:flex;align-items:center;gap:10px;margin-right:auto;}
+  .date-chip{
+    display:flex;align-items:center;gap:8px;color:#eaf2ff;background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.16);padding:7px 14px;border-radius:999px;font-size:13.5px;white-space:nowrap;
+  }
+  .date-chip b{font-weight:700;color:#fff;}
+  .wa-pill{
+    display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+    color:#dbe8fb;font-size:13px;white-space:nowrap;cursor:default;
+  }
+  .wa-pill i{width:9px;height:9px;border-radius:50%;background:#f59e0b;box-shadow:0 0 0 4px rgba(245,158,11,.16);}
+  .wa-pill.ok i{background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18);}
+  .wa-pill.bad i{background:#ef4444;box-shadow:0 0 0 4px rgba(239,68,68,.18);}
+
+  /* ================= LAYOUT ================= */
+  .layout{
+    max-width:1700px;margin:0 auto;padding:24px;
+    display:grid;grid-template-columns:392px minmax(0,1fr);gap:22px;align-items:start;
+  }
+  .side{display:flex;flex-direction:column;gap:16px;padding-bottom:10px;}
+  .panel{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:18px 18px 17px;position:relative;overflow:hidden;
+  }
+  .panel:before{content:'';position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--red),#e85d70 45%,transparent 45%);opacity:.9;}
+  .panel h2{display:flex;align-items:center;gap:9px;font-size:16px;color:var(--navy);margin-bottom:4px;font-weight:800;}
+  .panel .sub{font-size:12.5px;color:var(--muted);line-height:1.7;margin-bottom:12px;}
+  .step{
+    display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:7px;
+    background:var(--navy);color:#fff;font-family:'Segoe UI',sans-serif;font-size:12px;font-weight:800;flex:0 0 23px;
+  }
+  textarea,input[type=text],input[type=number],input[type=url],select{
+    width:100%;border:1.5px solid var(--line);border-radius:10px;background:#fbfdff;
+    padding:9px 12px;font-size:14px;line-height:1.7;transition:border-color .15s,box-shadow .15s,background .15s;
+  }
+  textarea:focus,input:focus,select:focus{outline:none;border-color:#6f9bd8;box-shadow:0 0 0 4px rgba(37,99,235,.10);background:#fff;}
+  textarea{resize:vertical;min-height:104px;direction:ltr;text-align:left;font-family:'Segoe UI',Tahoma,sans-serif;font-size:13px;}
+  textarea.urdu{direction:rtl;text-align:right;font-family:'NaskhUI',serif;font-size:14px;min-height:64px;}
+  .extract-actions{display:flex;align-items:center;gap:9px;margin-top:11px;}
+  .extract-actions .num{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);white-space:nowrap;}
+  .extract-actions .num input{width:62px;text-align:center;padding:8px 4px;}
+  .extract-actions .btn{flex:1;}
+  .note{
+    margin-top:11px;padding:9px 12px;border-radius:10px;font-size:12.5px;line-height:1.7;
+    background:#f1f6ff;border:1px solid #cfe0fa;color:#1e4677;
+  }
+  .note.ok{background:#ecfdf3;border-color:#bbe8ce;color:#0e6a3d;}
+  .note.warn{background:#fffbeb;border-color:#fde5a8;color:#8a5a06;}
+  .note.error{background:#fef2f2;border-color:#fecaca;color:#a11212;}
+
+  .fields2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .field{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted);}
+  .field.full{grid-column:1/-1;}
+  .field input{font-size:13.5px;color:var(--ink);}
+  .tips ol{padding-right:18px;display:flex;flex-direction:column;gap:7px;font-size:12.5px;color:#3d5373;line-height:1.75;}
+  .tips b{color:var(--navy);}
+
+  /* ================= BUTTONS ================= */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--navy);
+    padding:9px 14px;font-size:13.5px;font-weight:700;line-height:1.2;white-space:nowrap;
+    transition:transform .12s,box-shadow .15s,background .15s,border-color .15s;
+  }
+  .btn:hover{transform:translateY(-1px);box-shadow:0 7px 16px rgba(9,36,80,.12);}
+  .btn:active{transform:translateY(0);}
+  .btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none;}
+  .btn-primary{background:linear-gradient(135deg,#e02a41,#c8102e 60%,#9e0a21);border-color:#a80d23;color:#fff;box-shadow:0 7px 16px rgba(200,16,46,.25);}
+  .btn-primary:hover{box-shadow:0 10px 22px rgba(200,16,46,.32);}
+  .btn-dark{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .btn-ghost{background:#f4f8ff;border-color:#dbe6f7;color:#284a7c;}
+  .btn-sm{padding:6px 10px;font-size:12px;border-radius:8px;}
+  .btn-danger{color:#b00d24;border-color:#f3c6cd;background:#fff7f8;}
+  .icon{font-family:'Segoe UI',sans-serif;font-style:normal;line-height:1;}
+
+  /* ================= WORKSPACE ================= */
+  .workspace{min-width:0;}
+  .tabbar{
+    display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:7px 9px;
+    box-shadow:var(--shadow);margin-bottom:16px;position:sticky;top:70px;z-index:20;
+  }
+  .tab{
+    border:0;background:transparent;border-radius:9px;padding:9px 15px;font-weight:700;font-size:13.5px;
+    color:#446089;display:flex;align-items:center;gap:8px;
+  }
+  .tab:hover{background:#f1f6ff;color:var(--navy);}
+  .tab.active{background:var(--navy);color:#fff;box-shadow:0 5px 14px rgba(6,40,92,.28);}
+  .tab .badge{background:rgba(0,0,0,.08);border-radius:999px;padding:0 7px;font-size:11px;font-family:'Segoe UI',sans-serif;}
+  .tab.active .badge{background:rgba(255,255,255,.2);}
+  .tabbar .tab-actions{margin-right:auto;display:flex;gap:8px;}
+
+  .pane{animation:fadeIn .18s ease;scroll-margin-top:184px;}
+  .pane + .pane{margin-top:26px;}
+  .pane-block{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:18px 18px 20px;
+  }
+  .sec-label{
+    display:flex;align-items:center;gap:10px;margin:0 2px 14px;
+  }
+  .sec-label .n{
+    display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;
+    background:var(--navy);color:#fff;font-family:'Segoe UI',sans-serif;font-size:12.5px;font-weight:800;flex:0 0 26px;
+  }
+  .sec-label h2{font-size:19px;color:var(--navy);line-height:1.35;}
+  .sec-label p{font-size:12.5px;color:var(--muted);margin-top:2px;}
+  .sec-label .actions{margin-right:auto;display:flex;gap:8px;flex-wrap:wrap;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+
+  .list-head{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:2px 2px 14px;}
+  .list-head h2{font-size:20px;color:var(--navy);line-height:1.3;}
+  .list-head p{font-size:12.5px;color:var(--muted);margin-top:3px;}
+  .list-head .actions{margin-right:auto;display:flex;gap:8px;flex-wrap:wrap;}
+
+  .empty{
+    border:2px dashed #c4d4ec;border-radius:20px;background:rgba(255,255,255,.62);
+    padding:54px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;
+  }
+  .empty .glyph{
+    width:74px;height:74px;border-radius:22px;display:grid;place-items:center;font-size:32px;
+    background:linear-gradient(135deg,#e7efff,#f7fbff);border:1px solid #d7e4f7;box-shadow:0 8px 20px rgba(10,38,84,.08);
+  }
+  .empty h3{font-size:18px;color:var(--navy);}
+  .empty p{font-size:13px;color:var(--muted);line-height:1.8;max-width:520px;}
+  .empty .btn-row{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:3px;}
+
+  /* ================= NEWS LIST ================= */
+  .news-list{display:flex;flex-direction:column;gap:11px;}
+  .news-card{
+    display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;
+    box-shadow:0 4px 14px rgba(8,34,74,.06);transition:box-shadow .15s,border-color .15s;
+    position:relative;
+  }
+  .news-card:hover{box-shadow:0 9px 24px rgba(8,34,74,.10);border-color:#bccde6;}
+  .news-card.lead{border-color:#e3a4ad;background:linear-gradient(180deg,#fff8f9,#fff 36%);}
+  .thumb{
+    position:relative;width:118px;height:92px;border-radius:10px;overflow:hidden;background:#eef3fb;border:1px solid #d9e4f3;
+  }
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+  .thumb .noimg{width:100%;height:100%;display:grid;place-items:center;font-size:24px;color:#9db1cd;background:linear-gradient(135deg,#edf3fc,#f9fbff);}
+  .thumb .edit-img{
+    position:absolute;inset:auto 6px 6px auto;border:0;border-radius:7px;padding:4px 7px;
+    background:rgba(7,30,66,.76);color:#fff;font-size:10.5px;font-weight:700;backdrop-filter:blur(3px);
+  }
+  .thumb .edit-img:hover{background:var(--red);}
+  .card-fields{min-width:0;display:flex;flex-direction:column;gap:7px;}
+  .card-top{display:flex;align-items:flex-start;gap:9px;}
+  .idx{font-family:'Segoe UI',sans-serif;font-size:11px;font-weight:800;color:#fff;background:#9db1cd;border-radius:6px;padding:2px 7px;margin-top:5px;flex:0 0 auto;}
+  .news-card.lead .idx{background:var(--red);}
+  .n-title{
+    width:100%;border:1px solid transparent;background:transparent;border-radius:7px;resize:none;
+    font-family:'NaskhUI',serif;font-weight:700;font-size:16.5px;line-height:1.65;color:#12233d;
+    padding:4px 7px;min-height:36px;direction:rtl;text-align:right;
+  }
+  .n-title:hover{background:#f7faff;border-color:#e6eefb;}
+  .n-title:focus{background:#fff;border-color:#8fb2e2;box-shadow:0 0 0 3px rgba(37,99,235,.09);}
+  .n-summary{
+    width:100%;border:1px solid transparent;background:transparent;border-radius:7px;resize:vertical;
+    font-family:'NaskhUI',serif;font-size:12.8px;line-height:1.7;color:#4b5f7d;padding:3px 7px;min-height:26px;max-height:72px;
+    direction:rtl;text-align:right;
+  }
+  .n-summary:hover{background:#f7faff;border-color:#e6eefb;}
+  .n-summary:focus{background:#fff;border-color:#8fb2e2;box-shadow:0 0 0 3px rgba(37,99,235,.09);}
+  .card-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);padding:0 7px;}
+  .src{display:inline-flex;align-items:center;gap:5px;background:#f0f5fd;border:1px solid #e0eaf8;border-radius:999px;padding:1px 8px;color:#3d5c88;font-family:'NaskhUI','Segoe UI',Tahoma,sans-serif;}
+  .card-meta a{font-weight:700;}
+  .mini-actions{margin-right:auto;display:flex;gap:4px;flex-wrap:wrap;}
+  .mini-actions button{
+    border:1px solid #e1eaf7;background:#fbfdff;border-radius:7px;min-width:30px;height:27px;padding:0 8px;
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    font-size:11.5px;font-weight:700;color:#3d5c88;white-space:nowrap;
+  }
+  .mini-actions button:hover{background:#eef5ff;border-color:#bdd3f0;color:var(--navy);}
+  .mini-actions button.del:hover{background:#fef2f2;border-color:#fecaca;color:#b00d24;}
+  .lead-pick{display:inline-flex;align-items:center;gap:5px;cursor:pointer;color:#6b7f9d;font-weight:600;}
+  .lead-pick input{accent-color:var(--red);width:14px;height:14px;}
+  .lead-pick.on{color:var(--red);}
+  .add-card{
+    border:2px dashed #c9d8ee;border-radius:14px;background:rgba(255,255,255,.5);
+    padding:13px;display:flex;align-items:center;justify-content:center;gap:8px;color:#55719b;font-weight:700;font-size:13px;
+  }
+  .add-card:hover{background:#f7fbff;border-color:#9db9df;color:var(--navy);}
+
+  /* ================= DESIGN TAB ================= */
+  .design-head{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);
+    border-radius:14px;padding:14px 18px;margin-bottom:16px;box-shadow:var(--shadow);
+  }
+  .design-head h2{font-size:17px;color:var(--navy);}
+  .design-head p{font-size:12px;color:var(--muted);margin-top:2px;}
+  .design-head .actions{margin-right:auto;display:flex;gap:8px;flex-wrap:wrap;}
+  .page-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;}
+  .page-thumb{
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:var(--shadow);
+    cursor:pointer;transition:transform .15s,box-shadow .15s;position:relative;
+  }
+  .page-thumb:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(8,34,74,.16);}
+  .thumb-frame{position:relative;overflow:hidden;border-radius:8px;border:1px solid #dbe5f4;background:#f2f6fd;}
+  .thumb-frame iframe{position:absolute;top:0;left:0;width:1200px;border:0;pointer-events:none;transform-origin:top left;background:#fff;}
+  .page-thumb figcaption{text-align:center;font-size:12.5px;font-weight:700;color:#3b587f;padding:8px 2px 2px;}
+  .page-thumb .open-hint{
+    position:absolute;inset:12% 18%;display:none;place-items:center;background:rgba(4,22,50,.55);
+    color:#fff;border-radius:10px;font-size:14px;font-weight:800;backdrop-filter:blur(2px);
+  }
+  .page-thumb:hover .open-hint{display:grid;}
+
+  .results{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);}
+  .results h2{font-size:18px;color:var(--navy);display:flex;align-items:center;gap:9px;margin-bottom:4px;}
+  .results .sub{font-size:12.5px;color:var(--muted);margin-bottom:14px;}
+  .result-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;}
+  .result-card{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fbfdff;display:flex;flex-direction:column;}
+  .result-card .shot{background:#eef3fb;padding:8px;display:flex;justify-content:center;max-height:380px;overflow:hidden;}
+  .result-card .shot img{max-width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 6px 18px rgba(8,34,74,.16);}
+  .result-card .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;}
+  .result-card .meta{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);}
+  .result-card .actions{display:flex;gap:6px;flex-wrap:wrap;}
+  .result-card .actions .btn{flex:1 1 auto;}
+
+  /* ================= CAPTIONS ================= */
+  .captions-head{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px;}
+  .captions-head h2{font-size:20px;color:var(--navy);}
+  .captions-head p{font-size:12.5px;color:var(--muted);margin-top:2px;}
+  .captions-head .actions{margin-right:auto;display:flex;gap:8px;}
+  .caps-tools{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin:0 0 12px;}
+  .caption-card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 14px rgba(8,34,74,.06);margin-bottom:12px;overflow:hidden;}
+  .caption-card .cap-head{display:flex;align-items:center;gap:9px;padding:11px 14px;background:#f7faff;border-bottom:1px solid #e7eefb;flex-wrap:wrap;}
+  .caption-card .cap-head b{font-size:13.5px;color:var(--navy);}
+  .caption-card .cap-head .tag{font-size:10.5px;color:#fff;background:var(--navy);border-radius:999px;padding:2px 8px;}
+  .caption-card .cap-head .actions{margin-right:auto;display:flex;gap:6px;}
+  .cap-pre{
+    margin:0;padding:14px 16px;white-space:pre-wrap;word-break:break-word;line-height:1.85;font-size:13px;
+    font-family:'NaskhUI',serif;color:#22354f;max-height:270px;overflow:auto;background:#fff;
+  }
+  .cap-pre::-webkit-scrollbar{width:8px;}
+  .cap-pre::-webkit-scrollbar-thumb{background:#cddaed;border-radius:8px;}
+
+  /* ================= EDITOR OVERLAY ================= */
+  .editor{position:fixed;inset:0;z-index:120;background:#0e1b2e;display:flex;flex-direction:column;}
+  .editor-bar{
+    display:flex;align-items:center;gap:8px;padding:9px 14px;min-height:58px;
+    background:linear-gradient(100deg,#04152f,#072a5a 55%,#04152f);border-bottom:2px solid var(--red);
+    box-shadow:0 8px 24px rgba(0,0,0,.35);flex-wrap:wrap;
+  }
+  .editor-bar .btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#eaf2ff;box-shadow:none;}
+  .editor-bar .btn:hover{background:rgba(255,255,255,.16);}
+  .editor-bar .btn-primary{background:linear-gradient(135deg,#e02a41,#c8102e 60%,#9e0a21);border-color:#c8102e;color:#fff;}
+  .editor-bar .btn:disabled{opacity:.4;}
+  .page-tabs{display:flex;gap:4px;background:rgba(0,0,0,.2);border-radius:9px;padding:3px;}
+  .page-tab{border:0;background:transparent;color:#b9cdef;padding:6px 12px;border-radius:7px;font-size:12.5px;font-weight:700;white-space:nowrap;}
+  .page-tab.active{background:#fff;color:var(--navy);}
+  .ed-title{color:#fff;font-size:13.5px;font-weight:800;display:flex;align-items:center;gap:8px;margin-left:4px;}
+  .ed-title .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.17);}
+  .zoom-box{display:flex;align-items:center;gap:2px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:9px;padding:2px;}
+  .zoom-box button{border:0;background:transparent;color:#eaf2ff;width:27px;height:30px;border-radius:6px;font-size:15px;font-weight:800;}
+  .zoom-box button:hover{background:rgba(255,255,255,.14);}
+  .zoom-box span{min-width:46px;text-align:center;color:#dce8fb;font-family:'Segoe UI',sans-serif;font-size:11.5px;font-weight:700;}
+  .ed-fit{height:34px;width:auto;min-width:88px;padding:4px 8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#eaf2ff;border-radius:9px;font-size:12px;}
+  .ed-fit option{background:#082a55;color:#fff;}
+  .editor-stage{
+    flex:1;overflow:auto;padding:26px 24px 45px;
+    background:
+      radial-gradient(900px 500px at 50% -10%, rgba(60,130,230,.22), transparent 60%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.022) 0 12px, transparent 12px 24px),
+      #101e33;
+    display:flex;flex-direction:column;align-items:center;gap:26px;
+  }
+  .page-shell{
+    position:relative;background:#fff;border-radius:4px;overflow:hidden;
+    box-shadow:0 24px 70px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.14);
+    flex:0 0 auto;
+  }
+  .page-shell iframe{position:absolute;top:0;left:0;width:1200px;border:0;transform-origin:top left;background:#fff;}
+  .page-shell:not(.active){display:none;}
+  .editor-foot{
+    display:flex;align-items:center;gap:14px;padding:7px 16px;background:#04152f;color:#9fb8da;font-size:11.5px;
+    border-top:1px solid rgba(255,255,255,.08);flex-wrap:wrap;
+  }
+  .editor-foot b{color:#f0c96a;}
+  .editor-foot .hint{display:flex;align-items:center;gap:7px;}
+  .selection-chip{
+    display:inline-flex;align-items:center;gap:6px;background:rgba(29,78,216,.22);border:1px solid rgba(120,160,255,.4);
+    color:#cfe0ff;border-radius:999px;padding:2px 10px;font-size:11px;
+  }
+  .editor-empty{color:#b9cdef;font-size:14px;padding:80px;text-align:center;}
+
+  /* ================= BUSY / TOAST ================= */
+  .busy{
+    position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;
+    background:rgba(3,15,35,.62);backdrop-filter:blur(4px);
+  }
+  .busy-card{
+    background:#fff;border-radius:18px;padding:26px 34px;display:flex;flex-direction:column;align-items:center;gap:13px;
+    box-shadow:0 24px 70px rgba(0,0,0,.35);min-width:280px;text-align:center;
+  }
+  .busy-card h3{font-size:16px;color:var(--navy);}
+  .busy-card p{font-size:12.5px;color:var(--muted);line-height:1.7;}
+  .spinner{
+    width:38px;height:38px;border-radius:50%;border:4px solid #e3ecfa;border-top-color:var(--red);
+    animation:spin .8s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .toasts{position:fixed;bottom:18px;left:18px;z-index:400;display:flex;flex-direction:column;gap:8px;max-width:400px;}
+  .toast{
+    background:#0c2347;color:#eef5ff;border:1px solid rgba(255,255,255,.14);border-right:4px solid #3b82f6;
+    border-radius:10px;padding:10px 14px;font-size:12.5px;line-height:1.65;box-shadow:0 10px 30px rgba(0,0,0,.3);
+    animation:toastIn .2s ease;
+  }
+  .toast.ok{border-right-color:#22c55e;}
+  .toast.warn{border-right-color:#f59e0b;}
+  .toast.error{border-right-color:#ef4444;}
+  @keyframes toastIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+  /* ================= WHATSAPP MODAL ================= */
+  .wa-modal{position:fixed;inset:0;z-index:130;background:rgba(5,18,38,.62);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:24px;}
+  .wa-card{width:min(560px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.4);border-top:4px solid var(--red);}
+  .wa-head{display:flex;align-items:center;gap:10px;padding:16px 18px 12px;}
+  .wa-head h2{font-size:17px;color:var(--navy);flex:1;}
+  .wa-body{padding:0 18px 18px;display:flex;flex-direction:column;gap:14px;}
+  .wa-steps{display:flex;gap:6px;}
+  .wa-step{flex:1;text-align:center;font-size:11px;color:var(--muted);border-top:3px solid #e3ebf7;padding-top:6px;}
+  .wa-step.done{border-top-color:#16a34a;color:#166534;font-weight:700;}
+  .wa-step.now{border-top-color:var(--red);color:var(--red);font-weight:700;}
+  .qr-box{display:grid;place-items:center;gap:10px;background:#f6f9ff;border:1px dashed #c7d8f0;border-radius:14px;padding:16px;min-height:250px;}
+  .qr-box img{width:250px;height:250px;image-rendering:pixelated;background:#fff;border-radius:10px;box-shadow:0 8px 22px rgba(8,34,74,.14);}
+  .qr-box .spin{width:38px;height:38px;border-radius:50%;border:3px solid #d6e2f5;border-top-color:var(--navy);animation:spin 1s linear infinite;}
+  .qr-box p{font-size:12.5px;color:var(--muted);text-align:center;line-height:1.8;}
+  .wa-actions{display:flex;gap:8px;flex-wrap:wrap;}
+  .wa-actions .btn{flex:1 1 46%;}
+  .wa-meta{font-size:11.5px;color:var(--muted);font-family:'Segoe UI',sans-serif;direction:ltr;text-align:left;background:#f7faff;border:1px solid #e6eefb;border-radius:10px;padding:8px 10px;white-space:pre-wrap;max-height:120px;overflow:auto;}
+  .chat-list{display:flex;flex-direction:column;gap:6px;max-height:180px;overflow:auto;}
+  .chat-row{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;cursor:pointer;background:#fbfdff;}
+  .chat-row:hover{border-color:#9db9df;background:#f4f9ff;}
+  .chat-row.on{border-color:var(--red);background:#fff7f8;}
+  .chat-row .tag{margin-right:auto;font-size:10px;background:#eef4ff;color:#31527f;border-radius:999px;padding:1px 7px;}
+  .pub-row{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12.5px;background:#fbfdff;}
+  .pub-row .dot{width:9px;height:9px;border-radius:50%;background:#cbd5e1;}
+  .pub-row.sent .dot{background:#16a34a;}
+  .pub-row.failed .dot{background:#dc2626;}
+  .pub-row .err{color:#b91c1c;font-size:11px;}
+  .switch{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--navy);font-weight:700;cursor:pointer;}
+  .switch input{width:16px;height:16px;accent-color:var(--red);}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width:1180px){
+    .layout{grid-template-columns:340px minmax(0,1fr);gap:16px;padding:18px;}
+  }
+  @media (max-width:980px){
+    .layout{grid-template-columns:1fr;}
+    .side{position:static;max-height:none;overflow:visible;display:grid;grid-template-columns:1fr 1fr;align-items:start;}
+    .tabbar{position:static;}
+    .topbar{position:static;}
+  }
+  @media (max-width:680px){
+    .side{grid-template-columns:1fr;}
+    .topbar{padding:10px 14px;flex-wrap:wrap;}
+    .top-tools{margin-right:0;width:100%;justify-content:flex-start;flex-wrap:wrap;}
+    .layout{padding:12px;gap:12px;}
+    .tabbar{padding:6px;}
+    .tab{padding:8px 10px;font-size:12.5px;}
+    .tabbar .tab-actions{margin-right:0;width:100%;}
+    .news-card{grid-template-columns:92px minmax(0,1fr);}
+    .thumb{width:92px;height:78px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand-wrap">
+    <div class="brand-mark"><span>مثبت میڈیا</span></div>
+    <div class="brand-text">
+      <strong>بلیٹن اسٹوڈیو</strong>
+      <span>MASBAT MEDIA NEWS</span>
+    </div>
+  </div>
+  <div class="top-tools">
+    <span class="date-chip">🗓 <b id="todayLabel">—</b></span>
+    <span class="wa-pill" id="waPill" title="واٹس ایپ کنکشن"><i></i> <span id="waText">واٹس ایپ</span></span>
+    <button class="btn btn-sm" id="btnWaConnect" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:#eaf2ff;">🔗 واٹس ایپ کنیکٹ کریں</button>
+    <button class="btn btn-sm" id="btnHealth" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:#eaf2ff;">⏱ سرور اسٹیٹس</button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="side">
+    <section class="panel">
+      <h2><span class="step">1</span> خبریں حاصل کریں</h2>
+      <p class="sub">خبروں کی ویب سائٹ، کسی ایک خبر کا صفحہ یا RSS فیڈ کا لنک درج کریں۔ فہرست کے صفحے کی تمام خبریں خود بخود الگ کر لی جائیں گی۔</p>
+      <textarea id="urls" spellcheck="false" placeholder="https://www.express.pk&#10;https://www.bbc.com/urdu&#10;https://arynews.tv/urdu"></textarea>
+      <div class="extract-actions">
+        <label class="num">زیادہ سے زیادہ <input id="maxItems" type="number" min="2" max="60" value="24"></label>
+        <button class="btn btn-primary" id="btnExtract">خبریں حاصل کریں</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <button class="btn btn-ghost btn-sm" id="btnSample" style="flex:1;">نمونہ خبریں</button>
+        <button class="btn btn-ghost btn-sm" id="btnClear" style="flex:0 0 auto;">خالی کریں</button>
+      </div>
+      <div id="extractMsg" class="note hidden"></div>
+    </section>
+
+    <section class="panel">
+      <h2><span class="step">2</span> بلیٹن کی ترتیبات</h2>
+      <p class="sub">یہ معلومات بلیٹن کے بالائی اور زیریں حصوں میں استعمال ہوں گی۔</p>
+      <div class="fields2">
+        <label class="field full">تاریخ
+          <input id="optDate" type="text" placeholder="7 دسمبر 2026">
+        </label>
+        <label class="field">شمارہ
+          <input id="optIssue" type="text" value="1847">
+        </label>
+        <label class="field">سال
+          <input id="optYear" type="text" value="12">
+        </label>
+        <label class="field full">فیس بک
+          <input id="optFacebook" type="text" dir="ltr" value="facebook.com/Masbatmedia">
+        </label>
+        <label class="field full">شعار
+          <input id="optTagline" type="text" value="خبریں وہ، جو آپ تک پہنچیں!">
+        </label>
+        <label class="field full">واٹس ایپ چینل <span style="font-family:'Segoe UI',sans-serif;font-size:10px;">(اختیاری)</span>
+          <input id="optChannel" type="text" dir="ltr" placeholder="1203630...@newsletter">
+        </label>
+      </div>
+    </section>
+
+    <section class="panel tips">
+      <h2>ترمیم کیسے کریں؟</h2>
+      <ol>
+        <li><b>خبریں حاصل کریں</b> پر کلک کریں، پھر فہرست میں سرخی یا خلاصہ تبدیل کریں۔</li>
+        <li><b>پیش نظارہ بنائیں</b> دبائیں، مکمل اخباری تصویر تیار ہو جائے گی۔</li>
+        <li>ترمیم کار میں ہر <b>سرخی، تفصیل اور تصویر</b> پر کلک کر کے تبدیلی کریں۔</li>
+        <li>تصویر کو <b>گھسیٹ کر</b> اس کا مقام درست کریں، پھر PNG محفوظ کریں۔</li>
+      </ol>
+    </section>
+  </aside>
+
+  <section class="workspace">
+    <div class="tabbar">
+      <button class="tab active" data-tab="news">📰 خبریں <span class="badge" id="countBadge">0</span></button>
+      <button class="tab" data-tab="design">🖼️ پیش نظارہ <span class="badge" id="pagesBadge">0</span></button>
+      <button class="tab" data-tab="captions">💬 پیغامات</button>
+      <button class="tab" data-tab="publish">📤 شائع کریں</button>
+      <div class="tab-actions">
+        <button class="btn btn-ghost" id="btnToolSample">نمونہ</button>
+        <button class="btn btn-ghost" id="btnToolAdd">＋ خبر</button>
+        <button class="btn btn-primary" id="btnPreviewTop">✎ پیش نظارہ بنائیں</button>
+        <button class="btn btn-dark" id="btnToolExport">⬇ PNG محفوظ کریں</button>
+        <button class="btn btn-ghost" id="btnToolCopy">📋 پیغامات کاپی</button>
+      </div>
+    </div>
+
+    <div class="pane" id="pane-news">
+      <div class="list-head">
+        <div>
+          <h2><span class="step" style="vertical-align:middle;margin-left:8px;">3</span>خبروں کی فہرست</h2>
+          <p>ترتیب بدلیں، مرکزی خبر منتخب کریں یا تصویر تبدیل کریں۔</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-ghost" id="btnAdd">＋ خبر شامل کریں</button>
+          <button class="btn btn-dark" id="btnPreviewList">پیش نظارہ اور ترمیم</button>
+        </div>
+      </div>
+      <div id="newsList" class="news-list"></div>
+      <div id="newsEmpty" class="empty">
+        <div class="glyph">📰</div>
+        <h3>ابھی کوئی خبر نہیں</h3>
+        <p>دائیں جانب خبروں کی ویب سائٹ کا لنک درج کر کے «خبریں حاصل کریں» دبائیں، یا نمونہ خبریں دیکھ کر پہلا بلیٹن تیار کریں۔</p>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btnEmptySample">نمونہ خبریں دکھائیں</button>
+          <button class="btn btn-ghost" id="btnEmptyExtract">لنک درج کریں</button>
+        </div>
+      </div>
+      <button class="add-card hidden" id="addCard" style="width:100%;margin-top:11px;">＋ نئی خبر شامل کریں</button>
+    </div>
+
+    <div class="pane" id="pane-design">
+      <div class="sec-label">
+        <span class="n">4</span>
+        <div>
+          <h2>پیش نظارہ اور ترمیم</h2>
+          <p>مکمل بلیٹن تصویر بنائیں، پھر ہر صفحے کو براہِ راست تبدیل کریں۔</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" id="btnDesignPreview">✎ پیش نظارہ بنائیں</button>
+          <button class="btn btn-dark" id="btnDesignExport">⬇ PNG محفوظ کریں</button>
+        </div>
+      </div>
+      <div id="designEmpty" class="empty">
+        <div class="glyph">🖼️</div>
+        <h3>پیش نظارہ تیار کریں</h3>
+        <p>خبریں منتخب کرنے کے بعد یہاں مکمل بلیٹن تصویر بنے گی۔ پھر آپ اسے براہِ راست تبدیل کر کے PNG ڈاؤن لوڈ کر سکیں گے۔</p>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btnDesignPreview2">پیش نظارہ بنائیں</button>
+        </div>
+      </div>
+      <div id="designContent"></div>
+    </div>
+
+    <div class="pane" id="pane-captions">
+      <div class="sec-label">
+        <span class="n">5</span>
+        <div>
+          <h2>واٹس ایپ پیغامات</h2>
+          <p>ہر صفحے اور ہر خبر کا تیار پیغام — کاپی کریں یا سیدھے چینل پر بھیجیں۔</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-ghost" id="btnCaptionsRefresh">↻ پیغامات تازہ کریں</button>
+        </div>
+      </div>
+      <div id="captionsEmpty" class="empty">
+        <div class="glyph">💬</div>
+        <h3>ابھی پیغامات نہیں</h3>
+        <p>پیش نظارہ بنانے کے بعد ہر خبر اور ہر صفحے کا واٹس ایپ پیغام یہاں تیار ہو جائے گا۔</p>
+      </div>
+      <div id="captionsContent"></div>
+    </div>
+
+    <div class="pane" id="pane-publish">
+      <div class="sec-label">
+        <span class="n">6</span>
+        <div>
+          <h2>شائع کریں</h2>
+          <p>تیار شدہ صفحات ڈاؤن لوڈ کریں یا واٹس ایپ چینل پر بھیجیں۔</p>
+        </div>
+      </div>
+      <div class="pane-block">
+        <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
+          <label class="switch"><input type="radio" name="pubMode" value="image" checked> 🖼️ تصویر + پیغام</label>
+          <label class="switch"><input type="radio" name="pubMode" value="text"> 📝 صرف پیغام</label>
+          <label class="switch" style="margin-right:auto;"><input type="checkbox" id="autoPublishToggle"> پیش نظارہ بنتے ہی خودکار شائع کریں</label>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
+          <select id="channelSelect" style="flex:1 1 260px;min-width:200px;">
+            <option value="">— چینل منتخب کریں —</option>
+          </select>
+          <button class="btn btn-ghost btn-sm" id="btnLoadChats">↻ چینلز لوڈ کریں</button>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <button class="btn btn-primary" id="btnPublishNow">📤 موجودہ پیش نظارہ بھیجیں</button>
+          <button class="btn btn-dark" id="btnPublishAuto">⚡ خبریں لائیں اور خود شائع کریں</button>
+          <button class="btn btn-ghost" id="btnSideExport">⬇ PNG محفوظ کریں</button>
+          <button class="btn btn-ghost" id="btnSideCopy">📋 تمام پیغامات کاپی کریں</button>
+          <button class="btn btn-ghost" id="btnSideConnect">🔗 واٹس ایپ کنیکٹ کریں</button>
+          <button class="btn btn-ghost" id="btnSideRefreshWa">↻ اسٹیٹس تازہ کریں</button>
+        </div>
+        <div class="note" id="waNote" style="margin-top:12px;">واٹس ایپ کنکشن: جانچ ہو رہی ہے…</div>
+        <div id="publishProgress" style="margin-top:12px;display:flex;flex-direction:column;gap:6px;"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= EDITOR ================= -->
+<div class="editor hidden" id="editor" aria-hidden="true">
+  <div class="editor-bar">
+    <button class="btn btn-sm" id="edClose" title="بند کریں">✕ بند</button>
+    <div class="ed-title"><span class="dot"></span> ترمیم کار</div>
+    <div class="page-tabs" id="edPageTabs"></div>
+    <div class="spacer"></div>
+    <select class="ed-fit" id="edFit" title="تصویر کا انداز" disabled>
+      <option value="cover">پورا بھریں (cover)</option>
+      <option value="contain">مکمل دکھائیں (contain)</option>
+    </select>
+    <button class="btn btn-sm" id="edReplace" disabled>🖼️ تصویر تبدیل</button>
+    <button class="btn btn-sm" id="edRemoveImg" disabled>تصویر ہٹائیں</button>
+    <div class="zoom-box">
+      <button id="edZoomOut" title="چھوٹا">−</button>
+      <span id="edZoomLabel">—</span>
+      <button id="edZoomIn" title="بڑا">＋</button>
+    </div>
+    <button class="btn btn-sm" id="edReset" title="صفحہ اصل حالت میں واپس">↺ اصلی حالت</button>
+    <button class="btn btn-sm btn-primary" id="edExport">⬇ PNG محفوظ کریں</button>
+  </div>
+  <div class="editor-stage" id="edStage">
+    <div class="editor-empty" id="edEmptyMsg">صفحہ لوڈ ہو رہا ہے…</div>
+  </div>
+  <div class="editor-foot">
+    <span class="hint">✍️ کسی بھی <b>سرخی، تفصیل یا تاریخ</b> پر کلک کر کے براہِ راست لکھیں</span>
+    <span class="hint">🖼️ تصویر پر کلک کریں، پھر «تصویر تبدیل» دبائیں یا گھسیٹ کر مقام درست کریں</span>
+    <span class="selection-chip hidden" id="edSelectionChip">کوئی تصویر منتخب نہیں</span>
+    <span class="spacer"></span>
+    <span>بند کرنے کے لیے Esc دبائیں</span>
+  </div>
+</div>
+
+<input type="file" id="listFile" accept="image/*" hidden>
+<input type="file" id="segmentFile" accept="image/*" hidden>
+
+<!-- ================= WHATSAPP CONNECTION ================= -->
+<div class="wa-modal hidden" id="waModal">
+  <div class="wa-card">
+    <div class="wa-head">
+      <span class="wa-pill" id="waModalPill" style="background:#f1f5fb;border-color:#dbe6f7;color:#22436f;"><i></i> <span id="waModalState">—</span></span>
+      <h2>واٹس ایپ کنکشن</h2>
+      <button class="btn btn-sm btn-ghost" id="waClose">✕ بند</button>
+    </div>
+    <div class="wa-body">
+      <div class="wa-steps">
+        <div class="wa-step" data-step="start">کنکشن</div>
+        <div class="wa-step" data-step="qr">QR اسکین</div>
+        <div class="wa-step" data-step="auth">تصدیق</div>
+        <div class="wa-step" data-step="ready">تیار</div>
+      </div>
+      <div class="qr-box" id="qrBox">
+        <div class="spin"></div>
+        <p>کنکشن شروع ہو رہا ہے…</p>
+      </div>
+      <div class="wa-actions">
+        <button class="btn btn-primary" id="waRetry">↻ دوبارہ کوشش</button>
+        <button class="btn btn-ghost" id="waReset">🧹 سیشن ری سیٹ</button>
+        <button class="btn btn-ghost" id="waRefreshChats" style="flex:1 1 100%;">↻ چینلز کی فہرست تازہ کریں</button>
+      </div>
+      <div class="chat-list" id="waChatList"></div>
+      <div class="wa-meta" id="waLog">—</div>
+    </div>
+  </div>
+</div>
+
+<div class="busy hidden" id="busy">
+  <div class="busy-card">
+    <div class="spinner"></div>
+    <h3 id="busyTitle">کام جاری ہے…</h3>
+    <p id="busyText">براہِ کرم انتظار کریں</p>
+  </div>
+</div>
+<div class="toasts" id="toasts"></div>
+
+<script>
+'use strict';
+
+/* ------------------------------------------------------------------ */
+/*  State & helpers                                                    */
+/* ------------------------------------------------------------------ */
+
+const state = {
+  items: [],
+  options: {
+    date: '',
+    issue: '1847',
+    year: '12',
+    facebook: 'facebook.com/Masbatmedia',
+    tagline: 'خبریں وہ، جو آپ تک پہنچیں!',
+    brandUrdu: 'مثبت میڈیا نیوز',
+    brandEnglish: 'MASBAT MEDIA NEWS',
+    leadId: ''
+  },
+  channelId: '',
+  preview: null,
+  results: null,
+  wa: { ready: false, channelId: '' },
+  editor: {
+    built: false,
+    pages: [],
+    current: 0,
+    zoom: 0,
+    selected: null,
+    fit: 'cover'
+  }
+};
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const els = {};
+
+let listFileTarget = null;
+let toastTimer = 0;
+
+function escapeHtml(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, (c) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+function normalizeItem(raw, index = 0) {
+  return {
+    id: String(raw.id || ('news-' + Date.now() + '-' + index)),
+    title: String(raw.title || '').trim(),
+    summary: String(raw.summary || raw.content || '').trim(),
+    image: String(raw.image || raw.imageData || ''),
+    url: String(raw.url || ''),
+    source: String(raw.source || ''),
+    sourceName: String(raw.sourceName || ''),
+    caption: String(raw.caption || ''),
+    date: String(raw.date || '')
+  };
+}
+
+function thumbSrc(item) {
+  const image = String(item.image || '');
+  if (!image) return '';
+  if (image.startsWith('data:') || image.startsWith('/')) return image;
+  if (/^https?:/i.test(image)) {
+    return '/api/img?u=' + encodeURIComponent(image) + '&ref=' + encodeURIComponent(item.url || '');
+  }
+  return image;
+}
+
+async function api(path, body) {
+  const options = body === undefined
+    ? {}
+    : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
+  const res = await fetch(path, options);
+  let data = {};
+  try { data = await res.json(); } catch { /* ignore */ }
+  if (!res.ok) {
+    const error = new Error(data.error || ('HTTP ' + res.status));
+    error.status = res.status;
+    throw error;
+  }
+  return data;
+}
+
+function toast(message, type = 'info', ms = 5200) {
+  const node = document.createElement('div');
+  node.className = 'toast ' + type;
+  node.textContent = message;
+  $('#toasts').appendChild(node);
+  setTimeout(() => {
+    node.style.opacity = '0';
+    node.style.transition = 'opacity .25s';
+    setTimeout(() => node.remove(), 300);
+  }, ms);
+}
+
+function busy(show, title = 'کام جاری ہے…', text = 'براہِ کرم انتظار کریں') {
+  const node = els.busy || $('#busy');
+  node.classList.toggle('hidden', !show);
+  if (show) {
+    $('#busyTitle').textContent = title;
+    $('#busyText').textContent = text;
+  }
+}
+
+function setNote(message, type = '') {
+  const node = els.extractMsg;
+  node.className = 'note ' + type;
+  node.textContent = message;
+  node.classList.remove('hidden');
+}
+
+function clearNote() {
+  els.extractMsg.classList.add('hidden');
+  els.extractMsg.textContent = '';
+}
+
+function currentLeadId() {
+  if (state.options.leadId && state.items.some((i) => i.id === state.options.leadId)) {
+    return state.options.leadId;
+  }
+  return state.items[0] ? state.items[0].id : '';
+}
+
+function readSettings() {
+  state.options.date = els.optDate.value.trim();
+  state.options.issue = els.optIssue.value.trim() || '1847';
+  state.options.year = els.optYear.value.trim() || '12';
+  state.options.facebook = els.optFacebook.value.trim() || 'facebook.com/Masbatmedia';
+  state.options.tagline = els.optTagline.value.trim() || 'خبریں وہ، جو آپ تک پہنچیں!';
+  state.channelId = els.optChannel.value.trim();
+}
+
+function applySettings(options = {}) {
+  if (options.date) els.optDate.value = options.date;
+  if (options.issue) els.optIssue.value = options.issue;
+  if (options.year) els.optYear.value = options.year;
+  if (options.facebook) els.optFacebook.value = options.facebook;
+  if (options.tagline) els.optTagline.value = options.tagline;
+}
+
+function payloadItems() {
+  return state.items
+    .filter((item) => item.title.trim())
+    .map((item) => ({
+      id: item.id,
+      title: item.title.trim(),
+      summary: item.summary.trim(),
+      image: item.image,
+      url: item.url,
+      source: item.source,
+      sourceName: item.sourceName,
+      caption: item.caption,
+      date: item.date
+    }));
+}
+
+/* ------------------------------------------------------------------ */
+/*  Tabs                                                               */
+/* ------------------------------------------------------------------ */
+
+/* Every section stays visible; the tabs only scroll to a section and mark it. */
+function switchTab(name) {
+  $$('.tab').forEach((tab) => tab.classList.toggle('active', tab.dataset.tab === name));
+  const pane = $('#pane-' + name);
+  if (pane) {
+    pane.classList.remove('hidden');
+    pane.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  if (name === 'design') renderDesign();
+  if (name === 'captions') renderCaptions();
+  if (name === 'news') renderNews();
+}
+
+/* ------------------------------------------------------------------ */
+/*  News list                                                          */
+/* ------------------------------------------------------------------ */
+
+function newsCard(item, index) {
+  const leadId = currentLeadId();
+  const isLead = leadId === item.id;
+  const thumb = thumbSrc(item);
+  return `
+  <article class="news-card ${isLead ? 'lead' : ''}" data-id="${escapeHtml(item.id)}">
+    <div class="thumb">
+      ${thumb
+        ? `<img src="${escapeHtml(thumb)}" alt="" loading="lazy" onerror="this.parentNode.querySelector('.noimg').classList.remove('hidden');this.remove();">`
+        : ''}
+      <div class="noimg ${thumb ? 'hidden' : ''}">🗞️</div>
+    </div>
+    <div class="card-fields">
+      <div class="card-top">
+        <span class="idx">${index + 1}</span>
+        <textarea class="n-title" data-field="title" rows="2" spellcheck="false" placeholder="خبر کا عنوان…">${escapeHtml(item.title)}</textarea>
+      </div>
+      <textarea class="n-summary" data-field="summary" rows="2" spellcheck="false" placeholder="خلاصہ / تفصیل (اختیاری)">${escapeHtml(item.summary)}</textarea>
+      <div class="card-meta">
+        <label class="lead-pick ${isLead ? 'on' : ''}">
+          <input type="radio" name="lead" value="${escapeHtml(item.id)}" ${isLead ? 'checked' : ''}>
+          <span>مرکزی خبر</span>
+        </label>
+        ${item.sourceName || item.source ? `<span class="src">🌐 ${escapeHtml(item.sourceName || item.source)}</span>` : ''}
+        ${item.url ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener">ماخذ ↗</a>` : ''}
+        <div class="mini-actions">
+          <button data-act="image" title="تصویر تبدیل کریں">🖼️ تصویر</button>
+          <button data-act="up" title="اوپر لے جائیں">↑ اوپر</button>
+          <button data-act="down" title="نیچے لے جائیں">↓ نیچے</button>
+          <button data-act="del" class="del" title="خبر حذف کریں">✕ حذف</button>
+        </div>
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderNews() {
+  els.countBadge.textContent = String(state.items.length);
+  const hasItems = state.items.length > 0;
+  els.newsEmpty.classList.toggle('hidden', hasItems);
+  els.addCard.classList.toggle('hidden', !hasItems);
+  els.newsList.innerHTML = state.items.map(newsCard).join('');
+}
+
+function itemById(id) {
+  return state.items.find((item) => item.id === id);
+}
+
+function bindNewsList() {
+  els.newsList.addEventListener('input', (event) => {
+    const card = event.target.closest('.news-card');
+    if (!card) return;
+    const item = itemById(card.dataset.id);
+    if (!item) return;
+    const field = event.target.dataset.field;
+    if (!field) return;
+    item[field] = event.target.value;
+  });
+
+  els.newsList.addEventListener('change', (event) => {
+    if (event.target.name === 'lead') {
+      state.options.leadId = event.target.value;
+      renderNews();
+    }
+  });
+
+  els.newsList.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-act]');
+    if (!button) return;
+    const card = button.closest('.news-card');
+    if (!card) return;
+    const id = card.dataset.id;
+    const index = state.items.findIndex((item) => item.id === id);
+    if (index < 0) return;
+    const action = button.dataset.act;
+
+    if (action === 'image') {
+      listFileTarget = id;
+      els.listFile.value = '';
+      els.listFile.click();
+      return;
+    }
+    if (action === 'up' && index > 0) {
+      [state.items[index - 1], state.items[index]] = [state.items[index], state.items[index - 1]];
+      renderNews();
+      return;
+    }
+    if (action === 'down' && index < state.items.length - 1) {
+      [state.items[index + 1], state.items[index]] = [state.items[index], state.items[index + 1]];
+      renderNews();
+      return;
+    }
+    if (action === 'del') {
+      if (!confirm('یہ خبر فہرست سے حذف کریں؟')) return;
+      state.items.splice(index, 1);
+      if (state.options.leadId === id) state.options.leadId = state.items[0] ? state.items[0].id : '';
+      state.preview = null;
+      state.results = null;
+      renderNews();
+      renderDesign();
+      renderCaptions();
+    }
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/*  Extraction & sample                                                */
+/* ------------------------------------------------------------------ */
+
+async function extractNews() {
+  const urls = els.urls.value.split(/[\n,]+/).map((s) => s.trim()).filter(Boolean);
+  if (!urls.length) {
+    toast('کم از کم ایک خبروں کے صفحے کا لنک درج کریں۔', 'warn');
+    els.urls.focus();
+    return;
+  }
+  const maxItems = Math.max(2, Math.min(60, Number(els.maxItems.value) || 24));
+  clearNote();
+  busy(true, 'خبریں حاصل کی جا رہی ہیں…', 'لنک سے تمام خبریں اور تصاویر نکالی جا رہی ہیں۔ یہ عمل کچھ سیکنڈ لے سکتا ہے۔');
+  try {
+    const data = await api('/api/extract', { urls, maxItems });
+    if (!data.items || !data.items.length) {
+      setNote('اس لنک پر کوئی خبر نہیں ملی۔ کوئی دوسرا خبروں کا صفحہ آزمائیں۔', 'warn');
+      toast('کوئی خبر نہیں ملی۔', 'warn');
+      return;
+    }
+    state.items = data.items.map(normalizeItem);
+    state.options.leadId = state.items[0].id;
+    state.preview = null;
+    state.results = null;
+    state.editor.built = false;
+    renderNews();
+    renderDesign();
+    renderCaptions();
+    switchTab('news');
+    const warn = data.warnings && data.warnings.length ? ' — ' + data.warnings.join(' · ') : '';
+    setNote('✓ ' + data.count + ' خبریں حاصل ہوئیں' + warn, 'ok');
+    toast(data.count + ' خبریں حاصل ہو گئیں۔', 'ok');
+  } catch (error) {
+    setNote('خرابی: ' + error.message, 'error');
+    toast(error.message, 'error');
+  } finally {
+    busy(false);
+  }
+}
+
+async function loadSample() {
+  busy(true, 'نمونہ خبریں لوڈ ہو رہی ہیں…', 'بارہ نمونہ خبریں اور تصاویر تیار کی جا رہی ہیں۔');
+  try {
+    const data = await api('/api/sample');
+    state.items = (data.items || []).map(normalizeItem);
+    state.options.leadId = state.items[0] ? state.items[0].id : '';
+    state.preview = null;
+    state.results = null;
+    state.editor.built = false;
+    applySettings(data.options || {});
+    readSettings();
+    renderNews();
+    renderDesign();
+    renderCaptions();
+    switchTab('news');
+    clearNote();
+    toast('نمونہ خبریں تیار ہیں۔', 'ok');
+  } catch (error) {
+    toast(error.message, 'error');
+  } finally {
+    busy(false);
+  }
+}
+
+function clearAll() {
+  if (state.items.length && !confirm('کیا تمام خبریں حذف کر دی جائیں؟')) return;
+  state.items = [];
+  state.options.leadId = '';
+  state.preview = null;
+  state.results = null;
+  state.editor.built = false;
+  renderNews();
+  renderDesign();
+  renderCaptions();
+  clearNote();
+}
+
+function addManualItem() {
+  const item = normalizeItem({
+    id: 'manual-' + Date.now(),
+    title: 'نئی خبر کا عنوان',
+    summary: '',
+    image: '',
+    sourceName: 'مثبت میڈیا'
+  });
+  state.items.push(item);
+  if (!state.options.leadId) state.options.leadId = item.id;
+  state.preview = null;
+  state.results = null;
+  renderNews();
+  const card = els.newsList.querySelector('.news-card[data-id="' + item.id + '"]');
+  if (card) {
+    const field = $('.n-title', card);
+    if (field) {
+      field.focus();
+      field.select();
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  File / image helpers                                               */
+/* ------------------------------------------------------------------ */
+
+function fileToDataUrl(file, maxSize = 1600, quality = 0.9) {
+  return new Promise((resolve, reject) => {
+    if (!file || !/^image\//.test(file.type)) {
+      reject(new Error('براہِ کرم کوئی تصویر منتخب کریں۔'));
+      return;
+    }
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('فائل پڑھی نہیں جا سکی۔'));
+    reader.onload = () => {
+      const image = new Image();
+      image.onerror = () => reject(new Error('تصویر کھل نہیں سکی۔'));
+      image.onload = () => {
+        const scale = Math.min(1, maxSize / Math.max(image.width, image.height));
+        if (scale >= 1 && file.size < 900 * 1024 && /image\/(jpeg|png|webp)/.test(file.type)) {
+          resolve(reader.result);
+          return;
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(image.width * scale));
+        canvas.height = Math.max(1, Math.round(image.height * scale));
+        const context = canvas.getContext('2d');
+        context.fillStyle = '#ffffff';
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      image.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function bindFileInputs() {
+  els.listFile.addEventListener('change', async () => {
+    const file = els.listFile.files && els.listFile.files[0];
+    if (!file || !listFileTarget) return;
+    busy(true, 'تصویر شامل کی جا رہی ہے…', 'تصویر کا سائز کم کیا جا رہا ہے تاکہ بلیٹن ہلکا رہے۔');
+    try {
+      const dataUrl = await fileToDataUrl(file);
+      const item = itemById(listFileTarget);
+      if (item) {
+        item.image = dataUrl;
+        state.preview = null;
+        state.results = null;
+        renderNews();
+        renderDesign();
+        toast('تصویر تبدیل ہو گئی۔', 'ok');
+      }
+    } catch (error) {
+      toast(error.message, 'error');
+    } finally {
+      listFileTarget = null;
+      els.listFile.value = '';
+      busy(false);
+    }
+  });
+
+  els.segmentFile.addEventListener('change', async () => {
+    const file = els.segmentFile.files && els.segmentFile.files[0];
+    const selected = state.editor.selected;
+    if (!file || !selected) return;
+    busy(true, 'تصویر شامل کی جا رہی ہے…', 'تصویر کا سائز کم کیا جا رہا ہے۔');
+    try {
+      const dataUrl = await fileToDataUrl(file);
+      setSegmentImage(selected.el, dataUrl);
+      toast('بلیٹن کی تصویر تبدیل ہو گئی۔', 'ok');
+    } catch (error) {
+      toast(error.message, 'error');
+    } finally {
+      els.segmentFile.value = '';
+      busy(false);
+    }
+  });
+}
+
+function setSegmentImage(segment, src) {
+  let image = segment.querySelector('img');
+  if (!image) {
+    segment.innerHTML = '';
+    image = segment.ownerDocument.createElement('img');
+    image.draggable = false;
+    segment.appendChild(image);
+  }
+  const fit = state.editor.fit || 'cover';
+  image.src = src;
+  image.style.objectFit = fit;
+  if (!image.style.objectPosition) image.style.objectPosition = 'center 22%';
+}
+
+function removeSegmentImage(segment) {
+  const doc = segment.ownerDocument;
+  const svg = doc.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 640 480');
+  svg.setAttribute('style', 'width:100%;height:100%;display:block;background:#eef3fa;');
+  svg.innerHTML = '<rect width="640" height="480" fill="#eef3fa"/><g fill="none" stroke="#a9bdd8" stroke-width="4"><rect x="150" y="120" width="340" height="240" rx="14" stroke-dasharray="12 10"/><circle cx="235" cy="190" r="26"/><path d="M160 330l95-95 70 65 55-45 100 75"/></g><text x="320" y="404" text-anchor="middle" fill="#7e95b4" font-family="sans-serif" font-size="24">تصویر دستیاب نہیں</text>';
+  segment.innerHTML = '';
+  segment.appendChild(svg);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Preview (server build)                                             */
+/* ------------------------------------------------------------------ */
+
+async function makePreview(openAfter = true) {
+  const items = payloadItems();
+  if (!items.length) {
+    toast('پیش نظارہ بنانے کے لیے کم از کم ایک خبر کا عنوان درج کریں۔', 'warn');
+    switchTab('news');
+    return;
+  }
+  readSettings();
+  busy(true, 'بلیٹن تیار ہو رہا ہے…', 'خبروں کی تصاویر ڈاؤن لوڈ کر کے اخباری صفحہ بنایا جا رہا ہے۔');
+  try {
+    const data = await api('/api/preview', { items, options: state.options });
+    state.preview = data;
+    state.results = null;
+    state.editor.built = false;
+    renderDesign();
+    renderCaptions();
+    switchTab('design');
+    if (openAfter) openEditor();
+    toast(data.pageCount + ' صفحے تیار ہیں۔', 'ok');
+    const autoToggle = $('#autoPublishToggle');
+    if (autoToggle && autoToggle.checked) {
+      toast('خودکار اشاعت شروع…', 'info', 3000);
+      publishNow({ silent: true });
+    }
+  } catch (error) {
+    toast(error.message, 'error', 8000);
+  } finally {
+    busy(false);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Design tab                                                         */
+/* ------------------------------------------------------------------ */
+
+function renderDesign() {
+  const content = els.designContent;
+  const empty = els.designEmpty;
+  const badge = $('#pagesBadge');
+  if (badge) badge.textContent = String(state.preview ? (state.preview.pages || []).length : 0);
+  if (!state.preview) {
+    empty.classList.remove('hidden');
+    content.innerHTML = state.results ? resultsHtml() : '';
+    content.classList.toggle('hidden', !state.results);
+    return;
+  }
+  empty.classList.add('hidden');
+  content.classList.remove('hidden');
+
+  const pages = state.preview.pages || [];
+  const thumbs = pages.map((page, index) => `
+    <figure class="page-thumb" data-page="${index}">
+      <div class="thumb-frame" data-index="${index}"></div>
+      <div class="open-hint">✎ ترمیم کریں</div>
+      <figcaption>صفحہ ${index + 1} <span class="muted">· ${index === 0 ? 'مرکزی خبر' : 'دیگر خبریں'}</span></figcaption>
+    </figure>`).join('');
+
+  content.innerHTML = `
+    <div class="design-head">
+      <div>
+        <h2>بلیٹن پیش نظارہ</h2>
+        <p>${pages.length} صفحے · 1200px چوڑائی · ہر حصہ براہِ راست قابلِ ترمیم ہے</p>
+      </div>
+      <div class="actions">
+        <button class="btn btn-ghost" id="btnRefreshPreview">↻ دوبارہ بنائیں</button>
+        <button class="btn btn-dark" id="btnOpenEditor">✎ ترمیم کار کھولیں</button>
+        <button class="btn btn-primary" id="btnExportAll">⬇ تمام PNG محفوظ کریں</button>
+      </div>
+    </div>
+    <div class="page-grid">${thumbs}</div>
+    ${state.results ? resultsHtml() : ''}
+  `;
+
+  content.querySelectorAll('.page-thumb').forEach((thumb) => {
+    thumb.addEventListener('click', () => {
+      openEditor(Number(thumb.dataset.page) || 0);
+    });
+  });
+  const refresh = $('#btnRefreshPreview', content);
+  if (refresh) refresh.addEventListener('click', () => makePreview(false));
+  const open = $('#btnOpenEditor', content);
+  if (open) open.addEventListener('click', () => openEditor(0));
+  const exportAll = $('#btnExportAll', content);
+  if (exportAll) exportAll.addEventListener('click', () => exportPng('all'));
+
+  renderDesignThumbs();
+  bindResults(content);
+}
+
+function renderDesignThumbs() {
+  if (!state.preview) return;
+  els.designContent.querySelectorAll('.thumb-frame').forEach((holder) => {
+    const index = Number(holder.dataset.index) || 0;
+    const page = state.preview.pages[index];
+    if (!page) return;
+    const scale = Math.max(0.18, Math.min(0.34, (holder.clientWidth || 280) / 1200));
+    holder.style.height = Math.ceil(1844 * scale) + 'px';
+    const frame = document.createElement('iframe');
+    frame.setAttribute('title', 'صفحہ ' + (index + 1));
+    frame.srcdoc = page.html;
+    frame.style.transform = 'scale(' + scale + ')';
+    frame.style.height = '1844px';
+    frame.addEventListener('load', () => {
+      try {
+        const doc = frame.contentDocument;
+        const pageNode = doc.querySelector('.page');
+        const height = Math.ceil(pageNode ? pageNode.getBoundingClientRect().height : (doc.documentElement.scrollHeight || 1844));
+        frame.style.height = height + 'px';
+        holder.style.height = Math.ceil(height * scale) + 'px';
+      } catch { /* ignore */ }
+    });
+    holder.appendChild(frame);
+  });
+}
+
+function resultsHtml() {
+  if (!state.results) return '';
+  const pages = state.results.pages || [];
+  return `
+  <div class="results">
+    <h2>✅ تیار شدہ PNG</h2>
+    <p class="sub">${pages.length} صفحے محفوظ ہو گئے ہیں۔ ڈاؤن لوڈ کریں یا سیدھے واٹس ایپ پر بھیجیں۔</p>
+    <div class="result-grid">
+      ${pages.map((page, index) => `
+      <div class="result-card">
+        <div class="shot"><img src="${escapeHtml(page.image)}" alt="صفحہ ${index + 1}" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><b>صفحہ ${index + 1}</b><span>·</span><span>${page.width}×${page.height}</span></div>
+          <div class="actions">
+            <a class="btn btn-primary btn-sm" href="${escapeHtml(page.image)}" download="musbat-bulletin-${index + 1}.png">⬇ ڈاؤن لوڈ</a>
+            <a class="btn btn-ghost btn-sm" href="${escapeHtml(page.image)}" target="_blank" rel="noopener">بڑا کر کے دیکھیں</a>
+            <button class="btn btn-ghost btn-sm" data-send-page="${index + 1}">واٹس ایپ</button>
+          </div>
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function bindResults(root) {
+  if (!root) return;
+  root.querySelectorAll('[data-send-page]').forEach((button) => {
+    button.addEventListener('click', () => sendToWhatsapp(Number(button.dataset.sendPage)));
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/*  Captions tab                                                       */
+/* ------------------------------------------------------------------ */
+
+function renderCaptions() {
+  const content = els.captionsContent;
+  const empty = els.captionsEmpty;
+  const messages = state.preview && state.preview.messages;
+  if (!messages) {
+    empty.classList.remove('hidden');
+    content.innerHTML = '';
+    return;
+  }
+  empty.classList.add('hidden');
+  const captions = messages.captions || [];
+  const items = messages.items || [];
+  content.innerHTML = `
+    <div class="caps-tools">
+      <button class="btn btn-ghost btn-sm" id="btnCopyAllCaps">📋 تمام صفحوں کے پیغامات کاپی کریں</button>
+      <button class="btn btn-ghost btn-sm" id="btnRefreshCaps">↻ تازہ کریں</button>
+    </div>
+    ${captions.map((cap, index) => `
+      <section class="caption-card">
+        <div class="cap-head">
+          <span class="tag">صفحہ ${cap.page} / ${cap.totalPages}</span>
+          <b>مکمل بلیٹن پیغام</b>
+          <div class="actions"><button class="btn btn-sm btn-ghost" data-copy-cap="${index}">کاپی کریں</button></div>
+        </div>
+        <pre class="cap-pre">${escapeHtml(cap.message)}</pre>
+      </section>`).join('')}
+    <div class="captions-head" style="margin-top:22px;">
+      <div>
+        <h2>انفرادی خبریں</h2>
+        <p>ہر خبر کو الگ بھیجنے کے لیے تیار پیغامات۔</p>
+      </div>
+    </div>
+    ${items.map((item, index) => `
+      <section class="caption-card">
+        <div class="cap-head">
+          <span class="tag">خبر ${index + 1}</span>
+          <b>${escapeHtml(item.title)}</b>
+          <div class="actions"><button class="btn btn-sm btn-ghost" data-copy-item="${index}">کاپی کریں</button></div>
+        </div>
+        <pre class="cap-pre">${escapeHtml(item.message)}</pre>
+      </section>`).join('')}
+  `;
+
+  content.querySelectorAll('[data-copy-cap]').forEach((button) => {
+    button.addEventListener('click', () => copyText(captions[Number(button.dataset.copyCap)].message));
+  });
+  content.querySelectorAll('[data-copy-item]').forEach((button) => {
+    button.addEventListener('click', () => copyText(items[Number(button.dataset.copyItem)].message));
+  });
+  $('#btnCopyAllCaps', content).addEventListener('click', () => {
+    copyText(captions.map((c) => c.message).join('\n\n━━━━━━━━━━━━━━\n\n'));
+  });
+  $('#btnRefreshCaps', content).addEventListener('click', () => makePreview(false));
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast('کلپ بورڈ پر کاپی ہو گیا۔', 'ok', 2600);
+  } catch {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    try {
+      document.execCommand('copy');
+      toast('کلپ بورڈ پر کاپی ہو گیا۔', 'ok', 2600);
+    } catch {
+      toast('کاپی نہیں ہو سکا۔', 'error');
+    }
+    area.remove();
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Editor overlay                                                     */
+/* ------------------------------------------------------------------ */
+
+const EDITOR_CSS = `
+  [contenteditable="true"]{cursor:text;transition:background .12s;}
+  [contenteditable="true"]:hover{outline:2px dashed rgba(37,99,235,.55);outline-offset:3px;}
+  [contenteditable="true"]:focus{outline:2px solid #2563eb !important;outline-offset:3px;background:rgba(37,99,235,.05);}
+  [data-segment]{cursor:pointer;position:relative;}
+  [data-segment]:hover{outline:3px dashed rgba(200,16,46,.8);outline-offset:2px;}
+  [data-segment].__selected-image{outline:3px solid #1d4ed8 !important;outline-offset:2px;box-shadow:0 0 0 5px rgba(29,78,216,.2) !important;}
+  [data-segment].__selected-image img{cursor:grab;}
+  [data-segment].__selected-image img:active{cursor:grabbing;}
+`;
+
+const EDIT_TEXT_SELECTORS = [
+  '.ur-brand .mast',
+  '.en-banner span',
+  '.ur-brand .under span',
+  '.lead-title',
+  '.lead-deck',
+  '.lead-body',
+  '.lead-kicker .k-src',
+  '.lead-caption .cap',
+  '.cell-title',
+  '.section-bar .title',
+  '.section-bar .date',
+  '.date-bar strong',
+  '.date-bar span:not(.page-no)',
+  '.footer .tag',
+  '.footer .fb-name'
+];
+
+function openEditor(pageIndex = 0) {
+  if (!state.preview) {
+    toast('پہلے پیش نظارہ بنائیں۔', 'warn');
+    return;
+  }
+  readSettings();
+  els.editor.classList.remove('hidden');
+  els.editor.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  if (!state.editor.built) buildEditorPages();
+  setEditorPage(pageIndex);
+  requestAnimationFrame(() => {
+    updateEditorZoom();
+    setTimeout(updateEditorZoom, 350);
+  });
+}
+
+function closeEditor() {
+  els.editor.classList.add('hidden');
+  els.editor.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+function buildEditorPages() {
+  const stage = els.edStage;
+  stage.innerHTML = '';
+  state.editor.pages = [];
+  state.editor.selected = null;
+  state.editor.built = true;
+  const pages = state.preview.pages || [];
+
+  pages.forEach((page, index) => {
+    const shell = document.createElement('div');
+    shell.className = 'page-shell' + (index === 0 ? ' active' : '');
+    shell.dataset.index = String(index);
+    const frame = document.createElement('iframe');
+    frame.className = 'page-frame';
+    frame.setAttribute('title', 'صفحہ ' + (index + 1));
+    frame.style.height = '1844px';
+    frame.addEventListener('load', () => {
+      try {
+        setupFrame(frame, index);
+        resizeFrame(frame, index);
+      } catch (error) {
+        console.error('Editor frame failed', error);
+        toast('صفحہ ترمیم نہیں ہو سکا: ' + error.message, 'error');
+      }
+    });
+    frame.srcdoc = page.html;
+    shell.appendChild(frame);
+    stage.appendChild(shell);
+    state.editor.pages.push({ shell, frame, height: 1844 });
+  });
+
+  els.edPageTabs.innerHTML = pages.map((page, index) => (
+    '<button class="page-tab' + (index === 0 ? ' active' : '') + '" data-page="' + index + '">صفحہ ' + (index + 1) + '</button>'
+  )).join('');
+  els.edPageTabs.querySelectorAll('.page-tab').forEach((button) => {
+    button.addEventListener('click', () => setEditorPage(Number(button.dataset.page) || 0));
+  });
+
+  renderSelectionControls();
+}
+
+function resizeFrame(frame, index) {
+  const doc = frame.contentDocument;
+  if (!doc) return;
+  const pageNode = doc.querySelector('.page');
+  const measured = pageNode ? pageNode.getBoundingClientRect().height : (doc.documentElement.scrollHeight || 1844);
+  const height = Math.max(600, Math.ceil(measured));
+  frame.style.height = height + 'px';
+  const entry = state.editor.pages[index];
+  if (entry) {
+    entry.height = height;
+    entry.shell.style.height = Math.round(height * (state.editor.zoom || 1)) + 'px';
+  }
+  updateEditorZoom();
+}
+
+function setupFrame(frame, index) {
+  const doc = frame.contentDocument;
+  if (!doc) return;
+  const style = doc.createElement('style');
+  style.id = '__editor_style';
+  style.textContent = EDITOR_CSS;
+  doc.head.appendChild(style);
+
+  doc.querySelectorAll('img').forEach((img) => {
+    img.draggable = false;
+    img.addEventListener('dragstart', (event) => event.preventDefault());
+  });
+
+  doc.querySelectorAll(EDIT_TEXT_SELECTORS.join(',')).forEach((element) => {
+    if (element.closest('.page-no')) return;
+    element.setAttribute('contenteditable', 'true');
+    element.setAttribute('spellcheck', 'false');
+    element.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && !element.classList.contains('lead-body') && !element.classList.contains('lead-deck')) {
+        event.preventDefault();
+      }
+    });
+    element.addEventListener('paste', (event) => {
+      event.preventDefault();
+      const text = (event.clipboardData || window.clipboardData).getData('text/plain');
+      doc.execCommand('insertText', false, text);
+    });
+    element.addEventListener('input', () => onFrameTextInput(element));
+    element.addEventListener('focus', () => element.classList.add('__editing-focus'));
+    element.addEventListener('blur', () => element.classList.remove('__editing-focus'));
+  });
+
+  doc.querySelectorAll('[data-segment]').forEach((segment) => {
+    segment.addEventListener('click', (event) => {
+      event.preventDefault();
+      selectSegment(index, segment);
+    });
+    segment.addEventListener('dblclick', (event) => {
+      event.preventDefault();
+      selectSegment(index, segment);
+      openSegmentPicker();
+    });
+    segment.addEventListener('pointerdown', (event) => {
+      if (!segment.classList.contains('__selected-image')) return;
+      startImageDrag(index, segment, event);
+    });
+  });
+
+  doc.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      if (state.editor.selected) {
+        clearSelection();
+      } else {
+        closeEditor();
+      }
+    }
+  });
+}
+
+function onFrameTextInput(element) {
+  const holder = element.closest('[data-item-id]');
+  if (!holder) return;
+  const item = itemById(holder.getAttribute('data-item-id'));
+  if (!item) return;
+  const text = element.innerText.replace(/\s+/g, ' ').trim();
+  if (element.classList.contains('lead-title') || element.classList.contains('cell-title')) {
+    item.title = text;
+    const card = els.newsList.querySelector('.news-card[data-id="' + cssEscape(item.id) + '"]');
+    if (card) {
+      const field = $('[data-field="title"]', card);
+      if (field && field.value !== text) field.value = text;
+    }
+  }
+  if (element.classList.contains('lead-deck') || element.classList.contains('lead-body')) {
+    item.summary = text;
+    const card = els.newsList.querySelector('.news-card[data-id="' + cssEscape(item.id) + '"]');
+    if (card) {
+      const field = $('[data-field="summary"]', card);
+      if (field && field.value !== text) field.value = text;
+    }
+  }
+}
+
+function cssEscape(value) {
+  if (window.CSS && CSS.escape) return CSS.escape(String(value));
+  return String(value).replace(/[^a-zA-Z0-9_-]/g, '\\$&');
+}
+
+function setEditorPage(pageIndex) {
+  const pages = state.editor.pages;
+  if (!pages.length) return;
+  const index = Math.max(0, Math.min(pages.length - 1, pageIndex));
+  state.editor.current = index;
+  pages.forEach((entry, i) => entry.shell.classList.toggle('active', i === index));
+  els.edPageTabs.querySelectorAll('.page-tab').forEach((button, i) => {
+    button.classList.toggle('active', i === index);
+  });
+  clearSelection();
+  updateEditorZoom();
+  els.edStage.scrollTop = 0;
+}
+
+function updateEditorZoom() {
+  const pages = state.editor.pages;
+  if (!pages.length) return;
+  const stageWidth = els.edStage.clientWidth;
+  if (!state.editor.zoom) {
+    state.editor.zoom = Math.min(1, Math.max(0.3, (stageWidth - 56) / 1200));
+  }
+  const zoom = state.editor.zoom;
+  pages.forEach((entry) => {
+    entry.shell.style.width = Math.round(1200 * zoom) + 'px';
+    entry.shell.style.height = Math.round((entry.height || 1844) * zoom) + 'px';
+    entry.frame.style.transform = 'scale(' + zoom + ')';
+  });
+  els.edZoomLabel.textContent = Math.round(zoom * 100) + '%';
+}
+
+function changeZoom(delta) {
+  const current = state.editor.zoom || 0.7;
+  state.editor.zoom = Math.max(0.25, Math.min(1.6, Math.round((current + delta) * 100) / 100));
+  updateEditorZoom();
+}
+
+function selectSegment(pageIndex, segment) {
+  clearSelection();
+  state.editor.selected = { pageIndex, el: segment };
+  segment.classList.add('__selected-image');
+  state.editor.fit = segment.querySelector('img') ? (segment.querySelector('img').style.objectFit || 'cover') : 'cover';
+  els.edSelectionChip.classList.remove('hidden');
+  els.edSelectionChip.textContent = segment.dataset.segment === 'lead' ? 'مرکزی تصویر منتخب ہے' : 'گرڈ تصویر منتخب ہے';
+  els.edRemoveImg.disabled = false;
+  els.edReplace.disabled = false;
+  els.edFit.disabled = false;
+  els.edFit.value = state.editor.fit;
+}
+
+function clearSelection() {
+  if (state.editor.selected) {
+    state.editor.selected.el.classList.remove('__selected-image');
+  }
+  state.editor.selected = null;
+  renderSelectionControls();
+}
+
+function renderSelectionControls() {
+  const has = Boolean(state.editor.selected);
+  els.edReplace.disabled = !has;
+  els.edRemoveImg.disabled = !has;
+  els.edFit.disabled = !has;
+  els.edSelectionChip.classList.toggle('hidden', !has);
+  if (!has) els.edSelectionChip.textContent = 'کوئی تصویر منتخب نہیں';
+}
+
+function openSegmentPicker() {
+  if (!state.editor.selected) {
+    toast('پہلے بلیٹن میں کسی تصویر پر کلک کریں۔', 'warn');
+    return;
+  }
+  els.segmentFile.value = '';
+  els.segmentFile.click();
+}
+
+function startImageDrag(pageIndex, segment, event) {
+  const image = segment.querySelector('img');
+  if (!image) return;
+  event.preventDefault();
+  const doc = segment.ownerDocument;
+  const rect = segment.getBoundingClientRect();
+  const computed = image.style.objectPosition || getComputedStyle(image).objectPosition || '50% 50%';
+  const parts = computed.split(/\s+/);
+  const parsePos = (value, axis) => {
+    if (!value) return 50;
+    if (value.endsWith('%')) return parseFloat(value);
+    if (value === 'center') return 50;
+    if (value === 'left' || value === 'top') return 0;
+    if (value === 'right' || value === 'bottom') return 100;
+    if (axis === 'y') return 50;
+    return 50;
+  };
+  let x = parsePos(parts[0], 'x');
+  let y = parsePos(parts[1] || parts[0], 'y');
+  const startX = event.clientX;
+  const startY = event.clientY;
+  let moved = false;
+
+  const onMove = (moveEvent) => {
+    const dx = moveEvent.clientX - startX;
+    const dy = moveEvent.clientY - startY;
+    if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+    const nx = Math.max(0, Math.min(100, x - (dx / Math.max(1, rect.width)) * 100));
+    const ny = Math.max(0, Math.min(100, y - (dy / Math.max(1, rect.height)) * 100));
+    image.style.objectPosition = nx.toFixed(1) + '% ' + ny.toFixed(1) + '%';
+  };
+  const onUp = () => {
+    doc.removeEventListener('pointermove', onMove);
+    doc.removeEventListener('pointerup', onUp);
+    if (moved) toast('تصویر کا مقام درست ہو گیا۔', 'ok', 2000);
+  };
+  doc.addEventListener('pointermove', onMove);
+  doc.addEventListener('pointerup', onUp);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Export                                                             */
+/* ------------------------------------------------------------------ */
+
+function serializeFrame(frame) {
+  const doc = frame.contentDocument;
+  const clone = doc.documentElement.cloneNode(true);
+  const editorStyle = clone.querySelector('#__editor_style');
+  if (editorStyle) editorStyle.remove();
+  clone.querySelectorAll('[contenteditable]').forEach((element) => {
+    element.removeAttribute('contenteditable');
+    element.removeAttribute('spellcheck');
+    element.classList.remove('__editing-focus');
+  });
+  clone.querySelectorAll('.__selected-image').forEach((element) => element.classList.remove('__selected-image'));
+  clone.querySelectorAll('[data-editor-hover]').forEach((element) => element.removeAttribute('data-editor-hover'));
+  return '<!DOCTYPE html>\n' + clone.outerHTML;
+}
+
+function waitForEditorFrames(timeout = 10000) {
+  const deadline = Date.now() + timeout;
+  return new Promise((resolve, reject) => {
+    const check = () => {
+      const ready = state.editor.pages.length > 0 && state.editor.pages.every((entry) => {
+        try {
+          return entry.frame.contentDocument && entry.frame.contentDocument.querySelector('.page');
+        } catch {
+          return false;
+        }
+      });
+      if (ready) {
+        resolve();
+        return;
+      }
+      if (Date.now() > deadline) {
+        reject(new Error('صفحات ابھی مکمل لوڈ نہیں ہوئے۔ چند لمحے بعد دوبارہ کوشش کریں۔'));
+        return;
+      }
+      setTimeout(check, 120);
+    };
+    check();
+  });
+}
+
+async function exportPng(scope = 'all') {
+  if (!state.preview || !state.editor.built) {
+    toast('پہلے ترمیم کار کھولیں۔', 'warn');
+    return;
+  }
+  busy(true, 'PNG تیار کیا جا رہا ہے…', 'ترمیم شدہ صفحات کو اعلیٰ معیار کی تصویر میں تبدیل کیا جا رہا ہے۔');
+  try {
+    await waitForEditorFrames();
+    state.editor.pages.forEach((entry) => {
+      try {
+        if (entry.frame.contentWindow && entry.frame.contentWindow.__fitBulletinTitles) {
+          entry.frame.contentWindow.__fitBulletinTitles();
+        }
+      } catch { /* ignore */ }
+    });
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const pages = state.editor.pages.map((entry) => ({ html: serializeFrame(entry.frame) }));
+    const chosen = scope === 'current' ? [pages[state.editor.current]] : pages;
+    const data = await api('/api/export', { pages: chosen });
+    state.results = data;
+    toast('PNG تیار ہے۔ ڈاؤن لوڈ کر سکتے ہیں۔', 'ok');
+    renderDesign();
+    closeEditor();
+    switchTab('design');
+  } catch (error) {
+    toast(error.message, 'error', 8000);
+  } finally {
+    busy(false);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Visible action helpers                                             */
+/* ------------------------------------------------------------------ */
+
+async function exportOrOpen() {
+  if (!state.preview) {
+    toast('پہلے «پیش نظارہ بنائیں» دبائیں۔', 'warn');
+    switchTab('design');
+    return;
+  }
+  if (!state.editor.built) {
+    openEditor(0);
+    try { await waitForEditorFrames(); } catch { /* export will report */ }
+  }
+  await exportPng('all');
+}
+
+async function copyAllCaptions() {
+  const messages = state.preview && state.preview.messages;
+  const captions = messages && messages.captions;
+  if (!captions || !captions.length) {
+    toast('پہلے پیش نظارہ بنائیں تاکہ پیغامات تیار ہوں۔', 'warn');
+    switchTab('design');
+    return;
+  }
+  await copyText(captions.map((c) => c.message).join('\n\n━━━━━━━━━━━━━━\n\n'));
+}
+
+let waPollTimer = 0;
+let waChatsLoaded = false;
+
+const WA_STEPS = { idle: 'start', starting: 'start', qr: 'qr', authenticated: 'auth', ready: 'ready', disconnected: 'start', error: 'start' };
+
+function waStepIndex(step) {
+  return ['start', 'qr', 'auth', 'ready'].indexOf(step);
+}
+
+function paintWaSteps(snap) {
+  const current = waStepIndex(WA_STEPS[snap.status] || 'start');
+  $$('#waModal .wa-step').forEach((el, index) => {
+    el.classList.toggle('done', index < current || snap.ready);
+    el.classList.toggle('now', index === current && !snap.ready);
+  });
+}
+
+function renderWaModal(snap) {
+  const box = $('#qrBox');
+  const stateEl = $('#waModalState');
+  const pill = $('#waModalPill');
+  const log = $('#waLog');
+  if (!box) return;
+
+  pill.classList.toggle('ok', Boolean(snap.ready));
+  pill.classList.toggle('bad', snap.status === 'error' || snap.status === 'disconnected');
+
+  const labels = {
+    idle: 'کنکشن بند ہے',
+    starting: 'کنکشن شروع ہو رہا ہے…',
+    qr: 'QR اسکین کریں',
+    authenticated: 'تصدیق ہو گئی، تیاری جاری…',
+    ready: 'منسلک',
+    disconnected: 'کنکشن ٹوٹ گیا',
+    error: 'خرابی'
+  };
+  stateEl.textContent = labels[snap.status] || snap.status;
+  paintWaSteps(snap);
+
+  if (snap.ready) {
+    box.innerHTML = `<div style="text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center;">
+      <div style="width:64px;height:64px;border-radius:50%;background:#dcfce7;display:grid;place-items:center;font-size:28px;">✅</div>
+      <b style="color:#166534;font-size:15px;">واٹس ایپ منسلک ہے</b>
+      <p>${snap.me && snap.me.name ? escapeHtml(snap.me.name) : ''} ${snap.me && snap.me.number ? '· ' + escapeHtml(snap.me.number) : ''}</p>
+      <p>اب آپ «شائع کریں» حصے سے تصویر یا پیغام بھیج سکتے ہیں۔</p>
+    </div>`;
+  } else if (snap.qr) {
+    box.innerHTML = `<img src="${snap.qr}" alt="WhatsApp QR">
+      <p>واٹس ایپ کھولیں → <b>Linked devices</b> → <b>Link a device</b> اور یہ کوڈ اسکین کریں۔<br>کوڈ خود بخود تازہ ہوتا رہتا ہے۔</p>`;
+  } else if (snap.status === 'error' || snap.status === 'disconnected') {
+    box.innerHTML = `<div style="text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center;">
+      <div style="width:60px;height:60px;border-radius:50%;background:#fee2e2;display:grid;place-items:center;font-size:26px;">⚠️</div>
+      <b style="color:#b91c1c;">${escapeHtml(snap.lastError || 'کنکشن ناکام')}</b>
+      <p>${escapeHtml(snap.hint || '«دوبارہ کوشش» دبائیں۔')}</p>
+    </div>`;
+  } else {
+    box.innerHTML = `<div class="spin"></div><p>${escapeHtml(labels[snap.status] || 'انتظار…')}</p>`;
+  }
+
+  if (log) {
+    const lines = (snap.log || []).map((entry) => `${entry.at.slice(11, 19)}  ${entry.level.padEnd(5)}  ${entry.message}`);
+    log.textContent = lines.join('\n') || '—';
+  }
+
+  if (snap.ready && !waChatsLoaded) loadWaChats();
+}
+
+function openWaModal() {
+  const modal = $('#waModal');
+  if (!modal) return;
+  modal.classList.remove('hidden');
+  renderWaModal(state.waSnap || state.wa || { status: 'idle', log: [] });
+  clearInterval(waPollTimer);
+  waPollTimer = setInterval(pollWaStatus, 1500);
+  pollWaStatus();
+}
+
+function closeWaModal() {
+  const modal = $('#waModal');
+  if (modal) modal.classList.add('hidden');
+  clearInterval(waPollTimer);
+  waPollTimer = 0;
+}
+
+async function pollWaStatus() {
+  try {
+    const data = await api('/whatsapp/status');
+    state.waSnap = data;
+    renderWaModal(data);
+    applyWaToUi(data);
+  } catch { /* keep the last frame */ }
+}
+
+function applyWaToUi(data) {
+  const note = $('#waNote');
+  const pill = els.waPill;
+  if (pill) {
+    pill.classList.toggle('ok', Boolean(data.ready));
+    pill.classList.toggle('bad', !data.ready);
+  }
+  if (els.waText) els.waText.textContent = data.ready ? 'واٹس ایپ تیار' : 'واٹس ایپ آف لائن';
+  if (note) {
+    note.className = 'note ' + (data.ready ? 'ok' : (data.status === 'error' ? 'error' : 'warn'));
+    note.textContent = data.ready
+      ? `واٹس ایپ منسلک ہے${data.channelId ? ' — چینل: ' + data.channelId : ''}`
+      : (data.status === 'qr'
+        ? 'QR کوڈ تیار ہے — «کنیکٹ کریں» پر کلک کر کے اسکین کریں۔'
+        : (data.lastError || 'واٹس ایپ منسلک نہیں — «کنیکٹ کریں» دبائیں۔'));
+  }
+}
+
+async function connectWhatsapp() {
+  openWaModal();
+  const channel = ($('#channelSelect') && $('#channelSelect').value) || '';
+  try {
+    const snap = await api('/whatsapp/connect', { channelId: channel });
+    state.waSnap = snap;
+    renderWaModal(snap);
+    applyWaToUi(snap);
+    if (snap.ready) toast('واٹس ایپ پہلے سے منسلک ہے۔', 'ok');
+  } catch (error) {
+    toast(error.message, 'error', 8000);
+  }
+}
+
+async function waReset() {
+  if (!confirm('سیشن ری سیٹ کریں؟ موجودہ لنک ہٹ جائے گا اور نیا QR اسکین کرنا ہوگا۔')) return;
+  try {
+    await api('/whatsapp/logout', { reset: true });
+    waChatsLoaded = false;
+    toast('سیشن ری سیٹ ہو گیا — نیا QR اسکین کریں۔', 'warn', 6000);
+    await connectWhatsapp();
+  } catch (error) {
+    toast(error.message, 'error', 8000);
+  }
+}
+
+async function loadWaChats() {
+  try {
+    const data = await api('/whatsapp/chats');
+    const chats = data.chats || [];
+    waChatsLoaded = true;
+    const select = $('#channelSelect');
+    if (select) {
+      const current = select.value || state.waSnap && state.waSnap.channelId || '';
+      select.innerHTML = '<option value="">— چینل منتخب کریں —</option>' + chats.map((chat) =>
+        `<option value="${escapeHtml(chat.id)}" ${chat.id === current ? 'selected' : ''}>${chat.isChannel ? '📢' : '👥'} ${escapeHtml(chat.name || chat.id)}</option>`
+      ).join('');
+      if (current) select.value = current;
+      if (select.value) state.channelId = select.value;
+    }
+    const list = $('#waChatList');
+    if (list) {
+      list.innerHTML = chats.length
+        ? chats.map((chat) => `<div class="chat-row ${chat.id === (select && select.value) ? 'on' : ''}" data-chat="${escapeHtml(chat.id)}">
+            <span>${chat.isChannel ? '📢' : '👥'}</span>
+            <span>${escapeHtml(chat.name || chat.id)}</span>
+            <span class="tag">${chat.isChannel ? 'چینل' : 'گروپ'}</span>
+          </div>`).join('')
+        : '<div class="chat-row" style="cursor:default;">کوئی چینل یا گروپ نہیں ملا۔</div>';
+      list.querySelectorAll('[data-chat]').forEach((row) => {
+        row.addEventListener('click', () => {
+          const id = row.dataset.chat;
+          state.channelId = id;
+          if (select) select.value = id;
+          if (els.optChannel) els.optChannel.value = id;
+          list.querySelectorAll('.chat-row').forEach((r) => r.classList.toggle('on', r === row));
+          toast('چینل منتخب ہو گیا۔', 'ok', 2200);
+        });
+      });
+    }
+    return chats;
+  } catch (error) {
+    toast(error.message, 'error', 6000);
+    return [];
+  }
+}
+
+function pubMode() {
+  const checked = document.querySelector('input[name="pubMode"]:checked');
+  return checked ? checked.value : 'image';
+}
+
+function publishTarget() {
+  const select = $('#channelSelect');
+  return (select && select.value) || state.channelId || (state.waSnap && state.waSnap.channelId) || '';
+}
+
+function renderPublishProgress(run) {
+  const box = $('#publishProgress');
+  if (!box) return;
+  if (!run || !run.pages) {
+    box.innerHTML = '';
+    return;
+  }
+  box.innerHTML = run.pages.map((page) => `
+    <div class="pub-row ${page.status}">
+      <span class="dot"></span>
+      <b>صفحہ ${page.page}</b>
+      <span>${page.status === 'sent' ? 'بھیج دیا گیا' : (page.status === 'failed' ? 'ناکام' : 'بھیجا جا رہا ہے…')}</span>
+      ${page.error ? `<span class="err">${escapeHtml(page.error)}</span>` : ''}
+    </div>`).join('') + (run.status && run.status !== 'running'
+      ? `<div class="note ${run.failed ? 'warn' : 'ok'}">${run.sent}/${run.total} صفحات بھیجے گئے${run.failed ? ` · ${run.failed} ناکام` : ''}</div>`
+      : '');
+}
+
+function previewPagesForPublish() {
+  if (!state.preview) return [];
+  const pages = state.preview.pages || [];
+  const captions = (state.preview.messages && state.preview.messages.captions) || [];
+  return pages.map((page, index) => ({
+    page: page.page,
+    image: page.image,
+    caption: (captions.find((c) => c.page === page.page) || captions[index] || {}).message || ''
+  }));
+}
+
+async function publishNow({ silent = false } = {}) {
+  const pages = previewPagesForPublish();
+  if (!pages.length) {
+    toast('پہلے «پیش نظارہ بنائیں» دبائیں۔', 'warn');
+    switchTab('design');
+    return;
+  }
+  const channelId = publishTarget();
+  if (!channelId) {
+    toast('پہلے واٹس ایپ چینل منتخب کریں۔', 'warn');
+    openWaModal();
+    return;
+  }
+  if (!silent) busy(true, 'چینل پر بھیجا جا رہا ہے…', `${pages.length} صفحات بھیجے جا رہے ہیں۔`);
+  renderPublishProgress({ pages: pages.map((p) => ({ page: p.page, status: 'pending' })), status: 'running', sent: 0, total: pages.length });
+  try {
+    const result = await api('/api/publish', { pages, channelId, mode: pubMode() });
+    renderPublishProgress(result);
+    toast(result.failed ? `${result.sent}/${result.total} بھیجے گئے، ${result.failed} ناکام۔` : `${result.sent} صفحات چینل پر بھیج دیے گئے۔`, result.failed ? 'warn' : 'ok', 7000);
+  } catch (error) {
+    renderPublishProgress(null);
+    toast(error.message, 'error', 9000);
+    if (/not connected|connect/i.test(error.message)) openWaModal();
+  } finally {
+    if (!silent) busy(false);
+  }
+}
+
+async function publishAuto() {
+  const urls = els.urls.value.split(/[\n,]+/).map((s) => s.trim()).filter(Boolean);
+  if (!urls.length) {
+    toast('پہلے خبروں کے لنک درج کریں۔', 'warn');
+    els.urls.focus();
+    return;
+  }
+  const channelId = publishTarget();
+  if (!channelId) {
+    toast('پہلے واٹس ایپ چینل منتخب کریں۔', 'warn');
+    openWaModal();
+    return;
+  }
+  readSettings();
+  busy(true, 'خبریں لائی جا رہی ہیں…', 'پھر بلیٹن بنا کر چینل پر بھیجا جائے گا۔');
+  renderPublishProgress({ pages: [{ page: 1, status: 'pending' }], status: 'running', sent: 0, total: 1 });
+  try {
+    const result = await api('/api/publish/auto', {
+      urls,
+      maxItems: Math.max(2, Math.min(40, Number(els.maxItems.value) || 20)),
+      options: state.options,
+      channelId,
+      mode: pubMode()
+    });
+    renderPublishProgress(result);
+    toast(`${result.extracted} خبریں · ${result.pageCount} صفحات · ${result.sent} بھیجے گئے۔`, 'ok', 8000);
+    if (result.pages && result.pages.length) {
+      state.results = { pages: result.pages.map((p) => ({ page: p.page, image: p.image })) };
+      renderDesign();
+    }
+  } catch (error) {
+    renderPublishProgress(null);
+    toast(error.message, 'error', 9000);
+    if (/not connected|connect/i.test(error.message)) openWaModal();
+  } finally {
+    busy(false);
+  }
+}
+
+async function showHealth() {
+  try {
+    const health = await api('/api/health');
+    toast(
+      `سرور: ${health.node || '—'} · اپ ٹائم: ${Math.round((health.uptime || 0) / 60)} منٹ · واٹس ایپ: ${health.whatsappReady ? 'تیار' : (health.whatsappStatus || 'آف لائن')} · تاریخ: ${health.date || '—'}`,
+      'ok',
+      7000
+    );
+  } catch (error) {
+    toast('سرور جواب نہیں دے رہا: ' + error.message, 'error', 7000);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  WhatsApp status                                                    */
+/* ------------------------------------------------------------------ */
+
+async function refreshWhatsapp() {
+  try {
+    const data = await api('/whatsapp/status');
+    state.wa = data;
+    state.waSnap = data;
+    if (data.channelId && els.optChannel && !els.optChannel.value) els.optChannel.value = data.channelId;
+    applyWaToUi(data);
+    if (data.ready) loadWaChats();
+  } catch {
+    if (els.waPill) els.waPill.classList.add('bad');
+    if (els.waText) els.waText.textContent = 'واٹس ایپ آف لائن';
+    const note = $('#waNote');
+    if (note) {
+      note.className = 'note error';
+      note.textContent = 'سرور سے رابطہ نہیں ہو رہا۔';
+    }
+  }
+}
+
+async function sendToWhatsapp(pageNumber) {
+  if (!state.results) return;
+  const page = (state.results.pages || []).find((p) => p.page === pageNumber);
+  if (!page) return;
+  const caption = state.preview && state.preview.messages
+    ? ((state.preview.messages.captions || []).find((c) => c.page === pageNumber) || {}).message
+    : '';
+  const target = publishTarget();
+  if (!target) {
+    toast('پہلے چینل منتخب کریں۔', 'warn');
+    openWaModal();
+    return;
+  }
+  busy(true, 'واٹس ایپ پر بھیجا جا رہا ہے…', 'تصویر اور پیغام منتخب چینل پر بھیجے جا رہے ہیں۔');
+  try {
+    await api('/api/whatsapp/post', { message: caption, image: page.image, channelId: target });
+    toast('واٹس ایپ پر بھیج دیا گیا۔', 'ok');
+  } catch (error) {
+    toast(error.message, 'error', 8000);
+  } finally {
+    busy(false);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Bind & init                                                        */
+/* ------------------------------------------------------------------ */
+
+function bindUI() {
+  els.urls = $('#urls');
+  els.maxItems = $('#maxItems');
+  els.extractMsg = $('#extractMsg');
+  els.btnExtract = $('#btnExtract');
+  els.btnSample = $('#btnSample');
+  els.btnClear = $('#btnClear');
+  els.optDate = $('#optDate');
+  els.optIssue = $('#optIssue');
+  els.optYear = $('#optYear');
+  els.optFacebook = $('#optFacebook');
+  els.optTagline = $('#optTagline');
+  els.optChannel = $('#optChannel');
+  els.newsList = $('#newsList');
+  els.newsEmpty = $('#newsEmpty');
+  els.addCard = $('#addCard');
+  els.countBadge = $('#countBadge');
+  els.designContent = $('#designContent');
+  els.designEmpty = $('#designEmpty');
+  els.captionsContent = $('#captionsContent');
+  els.captionsEmpty = $('#captionsEmpty');
+  els.todayLabel = $('#todayLabel');
+  els.waPill = $('#waPill');
+  els.waText = $('#waText');
+  els.editor = $('#editor');
+  els.edStage = $('#edStage');
+  els.edPageTabs = $('#edPageTabs');
+  els.edZoomLabel = $('#edZoomLabel');
+  els.edSelectionChip = $('#edSelectionChip');
+  els.edFit = $('#edFit');
+  els.edReplace = $('#edReplace');
+  els.edRemoveImg = $('#edRemoveImg');
+  els.edClose = $('#edClose');
+  els.edZoomIn = $('#edZoomIn');
+  els.edZoomOut = $('#edZoomOut');
+  els.edReset = $('#edReset');
+  els.edExport = $('#edExport');
+  els.listFile = $('#listFile');
+  els.segmentFile = $('#segmentFile');
+  els.busy = $('#busy');
+
+  $$('.tab').forEach((tab) => {
+    tab.addEventListener('click', () => switchTab(tab.dataset.tab));
+  });
+
+  els.btnExtract.addEventListener('click', extractNews);
+  els.btnSample.addEventListener('click', loadSample);
+  els.btnClear.addEventListener('click', clearAll);
+  $('#btnEmptySample').addEventListener('click', loadSample);
+  $('#btnEmptyExtract').addEventListener('click', () => {
+    els.urls.focus();
+    els.urls.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  $('#btnAdd').addEventListener('click', addManualItem);
+  els.addCard.addEventListener('click', addManualItem);
+  $('#btnPreviewList').addEventListener('click', () => makePreview(true));
+  $('#btnPreviewTop').addEventListener('click', () => makePreview(false));
+  $('#btnDesignPreview').addEventListener('click', () => makePreview(false));
+  const btnDesignPreview2 = $('#btnDesignPreview2');
+  if (btnDesignPreview2) btnDesignPreview2.addEventListener('click', () => makePreview(false));
+
+  /* Toolbar / sidebar actions — every control stays reachable at any scroll position. */
+  $('#btnToolSample').addEventListener('click', loadSample);
+  $('#btnToolAdd').addEventListener('click', addManualItem);
+  $('#btnToolExport').addEventListener('click', exportOrOpen);
+  $('#btnDesignExport').addEventListener('click', exportOrOpen);
+  $('#btnSideExport').addEventListener('click', exportOrOpen);
+  $('#btnToolCopy').addEventListener('click', copyAllCaptions);
+  $('#btnSideCopy').addEventListener('click', copyAllCaptions);
+  $('#btnCaptionsRefresh').addEventListener('click', () => {
+    if (!state.items.length) { toast('پہلے خبریں حاصل کریں۔', 'warn'); return; }
+    makePreview(false);
+  });
+  $('#btnWaConnect').addEventListener('click', connectWhatsapp);
+  $('#btnSideConnect').addEventListener('click', connectWhatsapp);
+  const btnSideRefreshWa = $('#btnSideRefreshWa');
+  if (btnSideRefreshWa) btnSideRefreshWa.addEventListener('click', refreshWhatsapp);
+  $('#btnHealth').addEventListener('click', showHealth);
+
+  /* WhatsApp modal */
+  const waPill = els.waPill;
+  if (waPill) {
+    waPill.style.cursor = 'pointer';
+    waPill.addEventListener('click', openWaModal);
+  }
+  $('#waClose').addEventListener('click', closeWaModal);
+  $('#waRetry').addEventListener('click', () => connectWhatsapp());
+  $('#waReset').addEventListener('click', waReset);
+  $('#waRefreshChats').addEventListener('click', loadWaChats);
+  $('#waModal').addEventListener('click', (event) => {
+    if (event.target.id === 'waModal') closeWaModal();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !$('#waModal').classList.contains('hidden')) closeWaModal();
+  });
+
+  /* Publishing */
+  $('#btnPublishNow').addEventListener('click', () => publishNow());
+  $('#btnPublishAuto').addEventListener('click', publishAuto);
+  $('#btnLoadChats').addEventListener('click', () => { waChatsLoaded = false; loadWaChats(); });
+  const channelSelect = $('#channelSelect');
+  if (channelSelect) {
+    channelSelect.addEventListener('change', () => {
+      state.channelId = channelSelect.value;
+      if (els.optChannel) els.optChannel.value = channelSelect.value;
+    });
+  }
+  const autoToggle = $('#autoPublishToggle');
+  if (autoToggle) {
+    autoToggle.checked = localStorage.getItem('musbat-auto-publish') === '1';
+    autoToggle.addEventListener('change', () => {
+      localStorage.setItem('musbat-auto-publish', autoToggle.checked ? '1' : '0');
+      toast(autoToggle.checked ? 'خودکار اشاعت آن ہے۔' : 'خودکار اشاعت بند ہے۔', 'info', 3000);
+    });
+  }
+
+  els.urls.addEventListener('keydown', (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') extractNews();
+  });
+  [els.optDate, els.optIssue, els.optYear, els.optFacebook, els.optTagline, els.optChannel].forEach((input) => {
+    input.addEventListener('change', readSettings);
+  });
+
+  els.edClose.addEventListener('click', closeEditor);
+  els.edZoomIn.addEventListener('click', () => changeZoom(0.1));
+  els.edZoomOut.addEventListener('click', () => changeZoom(-0.1));
+  els.edReplace.addEventListener('click', openSegmentPicker);
+  els.edRemoveImg.addEventListener('click', () => {
+    if (!state.editor.selected) return;
+    if (!confirm('کیا اس حصے کی تصویر ہٹا دی جائے؟')) return;
+    removeSegmentImage(state.editor.selected.el);
+    state.editor.fit = 'cover';
+    els.edFit.value = 'cover';
+  });
+  els.edFit.addEventListener('change', () => {
+    if (!state.editor.selected) return;
+    const image = state.editor.selected.el.querySelector('img');
+    if (image) {
+      image.style.objectFit = els.edFit.value;
+      state.editor.fit = els.edFit.value;
+    }
+  });
+  els.edReset.addEventListener('click', () => {
+    if (!state.preview) return;
+    if (!confirm('کیا اس صفحے کی تمام تبدیلیاں ختم کر کے اصل پیش نظارہ واپس لایا جائے؟')) return;
+    const index = state.editor.current;
+    const page = state.preview.pages[index];
+    if (!page) return;
+    const entry = state.editor.pages[index];
+    entry.frame.srcdoc = page.html;
+    clearSelection();
+    toast('صفحہ اصل حالت میں واپس آ گیا۔', 'ok');
+  });
+  els.edExport.addEventListener('click', () => exportPng('all'));
+
+  bindNewsList();
+  bindFileInputs();
+
+  window.addEventListener('resize', () => {
+    if (!els.editor.classList.contains('hidden')) updateEditorZoom();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !els.editor.classList.contains('hidden') && !state.editor.selected) {
+      closeEditor();
+    }
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's' && !els.editor.classList.contains('hidden')) {
+      event.preventDefault();
+      exportPng('all');
+    }
+  });
+}
+
+async function init() {
+  bindUI();
+  renderNews();
+  renderDesign();
+  renderCaptions();
+  try {
+    const health = await api('/api/health');
+    if (health.date) {
+      els.optDate.value = health.date;
+      els.todayLabel.textContent = health.date;
+    }
+  } catch {
+    els.todayLabel.textContent = new Date().toLocaleDateString('ur-PK');
+  }
+  refreshWhatsapp();
+
+  try {
+    const probe = await fetch('/api/sample');
+    if (probe.ok) { /* sample available */ }
+  } catch { /* ignore */ }
+}
+
+init();
+</script>
+</body>
+</html>
