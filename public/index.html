@@ -1812,9 +1812,10 @@ async function exportPng(scope = 'all') {
 
 async function exportOrOpen() {
   if (!state.preview) {
-    toast('پہلے «پیش نظارہ بنائیں» دبائیں۔', 'warn');
-    switchTab('design');
-    return;
+    /* The toolbar download button must work on its own: build the preview
+       from the current news list instead of asking the user to do it first. */
+    await makePreview(false);
+    if (!state.preview) return;
   }
   if (!state.editor.built) {
     openEditor(0);
